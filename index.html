@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategi Pengembangan Usaha Susu dan Kompos di Wilayah C · Kelompok II</title>
+<meta name="claude:search" content="Deck presentasi interaktif bertema gelap tentang strategi usaha susu dan kompos di Wilayah C, tugas kelompok mata kuliah Manajemen Strategik. Pembaca berpindah slide dengan panah atau keyboard, mengklik kartu dan tab, serta menggeser kalkulator (margin rute, muatan, kas) dan matriks BCG. Tampilan ala viewer presentasi dengan latar beranimasi: aurora, gelombang, gelembung susu dan daun.">
+<style>
+:root{
+  --ink:#eaf0fa; --ink2:#b9c6dc; --muted:#8393ad; --paper:#070d19; --card:#0f1b30; --line:#1f3050;
+  --green:#2f6fe0; --green2:#102a4d; --accent:#e8b86a; --accent2:#3a2f17; --blue:#7db0ff; --blue2:#12284a;
+  --red:#ff8f8f; --red2:#3a1a20; --gold:#e8b86a; --ok:#6fe0a8; --ok2:#10331f;
+  --serif:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; --sans:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;font-family:var(--sans);color:var(--ink);overflow:hidden}
+#viewport{position:fixed;left:0;right:0;top:64px;bottom:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none;background:#070d19;border-radius:18px;overflow:hidden;border:1px solid #16233b;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;z-index:1;background:transparent;padding:42px 60px 70px;display:none;flex-direction:column;overflow:hidden}
+.slide.active{display:flex;animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.kicker{font:700 12.5px var(--mono);letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+h1,h2{font-family:var(--serif);font-weight:800;line-height:1.1;letter-spacing:-.025em}
+h2{font-size:32px;margin:8px 0 16px;color:#fff}
+.sub{color:var(--muted);font-size:16px}
+
+.inti{margin-top:auto;background:rgba(232,184,106,.07);border:1px solid rgba(232,184,106,.28);color:var(--ink);border-radius:12px;padding:11px 18px;font-size:15px;line-height:1.4;display:flex;gap:12px;align-items:baseline}
+.inti b{font:700 11px var(--mono);letter-spacing:.14em;color:var(--accent);flex:none}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:linear-gradient(180deg,#112038,#0d1829);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{color:#fff;font-size:17px;margin-bottom:6px;font-family:var(--serif)}
+.card p,.card li{font-size:14px;line-height:1.45;color:var(--ink2)}
+.card ul{padding-left:18px}
+.lbl{font:700 10.5px var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-top:8px;display:block}
+.big{font-family:var(--serif);font-weight:800;font-size:44px;color:var(--accent);line-height:1;letter-spacing:-.03em}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.06em}
+.p-keep{background:var(--ok2);color:var(--ok)}.p-sel{background:var(--blue2);color:var(--blue)}
+.p-hold{background:var(--red2);color:var(--red)}.p-up{background:var(--accent2);color:var(--accent)}
+.clickable{cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.clickable:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.09);border-color:var(--green)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{font:600 14px var(--sans);padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{display:none}.panel.on{display:block;animation:in .25s ease}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font:700 18px var(--serif);flex:none}
+.row{display:flex;gap:12px;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#15325f;color:#fff;text-align:left;padding:8px 12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+td{padding:8px 12px;border-bottom:1px solid var(--line);background:var(--card);line-height:1.35}
+tr.rowc{cursor:pointer}tr.rowc:hover td{background:var(--green2)}
+.ctrl{display:flex;flex-direction:column;gap:3px;margin-bottom:12px}
+.ctrl label{font-size:13px;font-weight:600;display:flex;justify-content:space-between}
+.ctrl label span{font:700 15px var(--mono);color:var(--accent);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--green)}
+select,input[type=number]{color:var(--ink);font:600 14px var(--sans);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.out{background:var(--ok2);border:1px solid rgba(111,224,168,.18);border-radius:12px;padding:16px 18px}
+.out.bad{background:var(--red2);border-color:rgba(255,143,143,.25)}.out.warn{background:var(--accent2);border-color:rgba(232,184,106,.25)}
+.out .v{font-family:var(--serif);font-weight:800;color:#fff;font-size:34px;line-height:1.1}
+.out .n{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.4}
+.chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--accent2);color:var(--accent)}
+.hint{font-size:12px;color:var(--muted);font-style:italic}
+/* chrome */
+#top{position:fixed;left:0;right:0;top:0;height:64px;background:#060b16;border-bottom:1px solid #15223a;display:flex;align-items:center;gap:14px;padding:0 24px;z-index:8}
+#top .ttl b{display:block;font-size:15px;color:#fff}#top .ttl small{font-size:12px;color:var(--muted)}
+#top .r{margin-left:auto;display:flex;gap:10px}
+.tbtn{font:600 13px var(--sans);color:#fff;background:#0c1830;border:1px solid #1c2c4a;border-radius:10px;padding:9px 14px;cursor:pointer}
+.tbtn:hover{border-color:var(--green);background:#112448}
+#bX{width:40px;height:40px;padding:0;font-size:16px}
+.arr{position:fixed;top:50%;width:46px;height:46px;margin-top:-10px;border-radius:50%;background:#0a1324;border:1px solid #1c2c4a;color:#fff;font-size:18px;cursor:pointer;z-index:7}
+.arr:hover{background:#13264a;border-color:var(--green)}
+#foot{position:absolute;left:60px;right:60px;bottom:14px;height:34px;display:flex;align-items:center;gap:18px;z-index:3}
+#foot .wm{font:800 14px var(--sans);letter-spacing:.14em;color:#fff;white-space:nowrap}
+#foot .wm i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);vertical-align:top;margin-left:2px}
+#segs{display:flex;gap:6px;flex:1}
+#segs span{height:3px;flex:1;max-width:56px;border-radius:2px;background:#1b2a46;transition:.3s}
+#segs span.on{background:var(--accent)}
+#sec{font-size:12px;color:var(--muted);white-space:nowrap}
+#pg{font:700 13px var(--mono);color:#fff;letter-spacing:.04em}
+.fbtn{width:32px;height:32px;border-radius:8px;border:1px solid #1c2c4a;background:#0c1830;color:#fff;cursor:pointer;font-size:13px}
+.fbtn:hover{border-color:var(--green)}
+#ov{position:fixed;inset:0;background:rgba(3,7,14,.96);z-index:10;display:none;overflow:auto;padding:30px}
+#ov.on{display:block}
+#ov h3{color:#fff;font:800 20px var(--serif);margin-bottom:16px}
+#ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+#ovg button{text-align:left;background:#0d1a30;color:#fff;border:1px solid #1c2c4a;border-radius:12px;padding:12px;cursor:pointer;font:13px/1.35 var(--sans)}
+#ovg button:hover,#ovg button.cur{background:#13264a;border-color:var(--accent)}
+#ovg b{display:block;color:var(--accent);font:700 11px var(--mono);margin-bottom:3px}
+/* cover/section */
+.cover{background:radial-gradient(800px 600px at 82% 45%,rgba(47,111,224,.2),transparent 62%);justify-content:center}
+.cover h1{font-size:34px;margin:12px 0;color:#fff}.cover .sub{color:var(--ink2)}
+.cover .kicker{color:var(--accent)}
+.cover0 h1{font-size:68px;line-height:1.02;margin:14px 0 12px;letter-spacing:-.04em}
+.cover0 .lead{font-size:21px;color:#dfe8f7;margin-bottom:18px}
+.cover0 .wm{font:800 22px var(--sans);letter-spacing:.14em;color:#fff;margin-bottom:26px}
+.cover0 .wm i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);vertical-align:top;margin-left:3px}
+.cover0 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cover0 .pills span{font:600 12.5px var(--sans);color:#fff;border:1px solid #243a5e;background:rgba(15,27,48,.8);border-radius:99px;padding:7px 13px}
+.cover0 .pills span.g{color:var(--accent);border-color:rgba(232,184,106,.4)}
+.cover0 .stats{display:flex;gap:10px;margin-bottom:22px}
+.cover0 .stats div{width:112px;border:1px solid #1f3355;background:rgba(10,20,38,.85);border-radius:14px;padding:14px 0;text-align:center}
+.cover0 .stats b{display:block;font:800 34px var(--mono);color:#fff;line-height:1}
+.cover0 .stats small{font-size:12px;color:var(--blue)}
+.cover0 .names{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+.cover0 .chips{display:flex;gap:26px;font-size:16px;font-weight:700;color:#a9b8d2}
+.cover0 .chips span{cursor:pointer}.cover0 .chips span:hover{color:#fff}
+.coverL{position:relative;z-index:2;max-width:760px}
+#orbit{position:absolute;right:-30px;top:60px;width:560px;height:560px;z-index:1}
+.section{background:radial-gradient(700px 500px at 80% 50%,rgba(47,111,224,.22),transparent 60%);justify-content:center}
+.section .no{font:800 130px var(--mono);color:var(--accent);line-height:1}
+.section h1{font-size:46px;color:#fff}.section p{color:var(--ink2);font-size:19px;margin-top:8px}
+svg text{font-family:var(--sans)}
+@media print{.slide{display:flex!important;position:relative;page-break-after:always}#top,.arr,#foot{display:none}}
+
+/* ===== gerak aktif ===== */
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes pulse{0%{stroke-opacity:.9;stroke-width:2}100%{stroke-opacity:0;stroke-width:16}}
+@keyframes sheen{to{background-position:200% 0}}
+.bub{transition:transform .7s cubic-bezier(.3,1.35,.5,1);cursor:pointer}
+.bob{animation:bob 4.2s ease-in-out infinite}
+.bub.sel circle{stroke:#fff;animation:pulse 1.6s ease-out infinite}
+.card{position:relative;transition:transform .18s,box-shadow .2s,border-color .2s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(125,176,255,.16),transparent 60%)}
+.card:hover::before{opacity:1}
+.clickable:active{transform:scale(.98)!important}
+.meter{height:8px;border-radius:6px;background:#16253f;margin-top:10px;position:relative;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#2f6fe0,#7db0ff);transition:width .5s cubic-bezier(.3,1.2,.5,1),background .3s}
+.meter i.bad{background:linear-gradient(90deg,#d24b4b,#ff8f8f)}.meter i.ok{background:linear-gradient(90deg,#2fa06a,#6fe0a8)}
+.meter u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;opacity:.7}
+input[type=range]{height:6px}
+.tabs button{transition:background .2s,transform .15s}.tabs button:hover{transform:translateY(-2px)}
+.tabs button.on{box-shadow:0 0 18px rgba(47,111,224,.5)}
+.kicker::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:50%;background:var(--accent);animation:pulse2 1.4s infinite}
+@keyframes pulse2{50%{opacity:.2;transform:scale(.6)}}
+.section .no{background:linear-gradient(90deg,#e8b86a,#fff,#e8b86a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s linear infinite}
+.cover0 h1{background:linear-gradient(90deg,#fff 0%,#fff 40%,#e8b86a 50%,#fff 60%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+#fx{position:absolute;inset:0;z-index:4;pointer-events:none;width:100%;height:100%}
+#glow{position:absolute;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:3;background:radial-gradient(circle,rgba(70,130,255,.13),transparent 62%);left:50%;top:50%;transition:opacity .4s}
+#segs span{cursor:pointer;position:relative}#segs span:hover{background:#3d5a90}
+#segs span.cur{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.fbtn.on{background:var(--green);border-color:var(--green)}
+#apb{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);z-index:5}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx{display:none}}
+
+/* ===== latar hidup ===== */
+#bg{position:absolute;inset:0;z-index:0;overflow:hidden;--c1:#2f6fe0;--c2:#e8b86a;--c3:#2fa6a0}
+#bg .bl{position:absolute;border-radius:50%;filter:blur(80px);opacity:.34;transition:background 2s,opacity 1s;will-change:transform}
+#bg .b1{width:620px;height:620px;left:-140px;top:-160px;background:var(--c1);animation:d1 22s ease-in-out infinite alternate}
+#bg .b2{width:560px;height:560px;right:-120px;top:120px;background:var(--c3);opacity:.26;animation:d2 27s ease-in-out infinite alternate}
+#bg .b3{width:520px;height:520px;left:34%;bottom:-260px;background:var(--c2);opacity:.2;animation:d3 31s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(380px,240px) scale(1.25)}}
+@keyframes d2{to{transform:translate(-420px,-120px) scale(.85)}}
+@keyframes d3{to{transform:translate(-340px,-80px) scale(1.3)}}
+#bg .grid{position:absolute;inset:-60px;background-image:linear-gradient(rgba(125,176,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,176,255,.07) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse at 50% 55%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 55%,#000 15%,transparent 75%);animation:gm 12s linear infinite}
+@keyframes gm{to{transform:translate(60px,60px)}}
+#bg canvas{position:absolute;inset:0;width:100%;height:100%}
+#bg .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(3,6,12,.55) 100%)}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<div id="bg"><div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div><div class="grid"></div><canvas id="wv"></canvas><div class="vig"></div></div>
+
+<!-- 1 COVER -->
+<section class="slide cover" data-title="Sampul">
+  <div class="coverL cover0">
+    <div class="wm">KELOMPOK II<i></i></div>
+    <div class="kicker">Makalah UTS · Manajemen Strategik</div>
+    <h1>Susu &amp; Kompos<br>di Wilayah C</h1>
+    <p class="lead">Tumbuh dengan bukti, bukan dengan asumsi.</p>
+    <div class="pills"><span>PT Pangan Lestari C</span><span>Horizon 2026–2030</span><span>Uji krisis 30 Juni 2030</span><span class="g">5 pertanyaan · 4 keputusan portofolio</span></div>
+    <div class="stats"><div><b>26jt</b><small>penduduk C</small></div><div><b>4</b><small>produk</small></div><div><b>3</b><small>horizon</small></div><div><b>5</b><small>alat analisis</small></div></div>
+    <div class="names"><b style="color:#fff">Ali Karim Amrulloh · Qurota Aini · Bowo Sulystiantoro · Muh. Yasser Nasution · Nefsi Harlinda</b><br>Dosen Pengampu: Dr. Bambang Jati Sentot, MARS · Program Magister Manajemen · Universitas Islam Jakarta · 2026</div>
+    <div class="chips"><span data-go="3">Susu</span><span data-go="3">Yogurt</span><span data-go="3">Keju</span><span data-go="3">Kompos</span></div>
+  </div>
+  <svg id="orbit" viewBox="-280 -280 560 560" fill="none">
+    <circle r="270" stroke="#1d3358" stroke-width="1"/><circle r="205" stroke="#1d3358" stroke-dasharray="4 8"/><circle r="140" stroke="#243e6c"/>
+    <ellipse rx="230" ry="80" stroke="#2f6fe0" stroke-opacity=".5"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"/></ellipse>
+    <ellipse rx="190" ry="95" stroke="#e8b86a" stroke-opacity=".6" transform="rotate(60)"><animateTransform attributeName="transform" type="rotate" from="60" to="420" dur="80s" repeatCount="indefinite"/></ellipse>
+    <circle r="6" fill="#e8b86a"><animateMotion dur="14s" repeatCount="indefinite" path="M-190,0 a190,60 0 1,0 380,0 a190,60 0 1,0 -380,0"/></circle>
+    <circle r="5" fill="#7db0ff"><animateMotion dur="22s" repeatCount="indefinite" path="M0,-205 a205,205 0 1,1 -1,0"/></circle>
+    <circle r="70" fill="#0c1a33" stroke="#2a4a80"/>
+    <text y="4" text-anchor="middle" font-size="34" font-weight="800" fill="#e8b86a" style="font-family:ui-monospace,Menlo,monospace">2030</text>
+    <text y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#cfe0ff" letter-spacing="2">UJI KRISIS</text>
+  </svg>
+</section>
+
+<!-- 2 TIM -->
+<section class="slide" data-title="Tim dan alur presentasi">
+  <div class="kicker">Kelompok II</div><h2>Tim penyusun dan alur presentasi</h2>
+  <div class="grid" style="grid-template-columns:1fr 1.5fr;gap:28px">
+    <div class="card"><h3>Anggota kelompok</h3>
+      <div class="row" style="margin:10px 0"><div class="avatar">A</div><div><b>Ali Karim Amrulloh</b><br><span class="sub" style="font-size:13px">NIM 6326015</span></div></div>
+      <div class="row" style="margin:10px 0"><div class="avatar">Q</div><div><b>Qurota Aini</b><br><span class="sub" style="font-size:13px">NIM 6326018</span></div></div>
+      <div class="row" style="margin:10px 0"><div class="avatar">B</div><div><b>Bowo Sulystiantoro</b><br><span class="sub" style="font-size:13px">NIM 6326017</span></div></div>
+      <div class="row" style="margin:10px 0"><div class="avatar">M</div><div><b>Muh. Yasser Nasution</b><br><span class="sub" style="font-size:13px">NIM 6326003</span></div></div>
+      <div class="row" style="margin:10px 0"><div class="avatar">N</div><div><b>Nefsi Harlinda</b><br><span class="sub" style="font-size:13px">NIM 6326019</span></div></div>
+    </div>
+    <div>
+      <div class="hint" style="margin-bottom:8px">Klik bagian untuk melompat</div>
+      <div class="grid" style="gap:10px">
+        <div class="card clickable row" data-go="4"><div class="avatar" style="background:var(--accent)">1</div><div><h3>Pendahuluan</h3><p>Latar belakang, rumusan masalah, tiga horizon analisis</p></div></div>
+        <div class="card clickable row" data-go="8"><div class="avatar" style="background:var(--accent)">2</div><div><h3>Pilihan usaha dan model bisnis</h3><p>Peran wilayah, portofolio produk, BMC, VRIO</p></div></div>
+        <div class="card clickable row" data-go="14"><div class="avatar" style="background:var(--accent)">3</div><div><h3>Strategi dan tahun pertama</h3><p>Lima P Mintzberg, rantai nilai, roadmap, indikator kendali</p></div></div>
+        <div class="card clickable row" data-go="18"><div class="avatar" style="background:var(--accent)">4</div><div><h3>Ekspansi dan krisis 2030</h3><p>Pasar C, A, B; matriks BCG; dampak biaya; restrukturisasi</p></div></div>
+        <div class="card clickable row" data-go="26"><div class="avatar" style="background:var(--accent)">5</div><div><h3>Evaluasi dan rekomendasi</h3><p>Tujuh pelajaran literatur, roadmap 2030–2032, risiko, kesimpulan</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 RINGKASAN -->
+<section class="slide" data-title="Ringkasan eksekutif">
+  <div class="kicker">Ringkasan eksekutif</div><h2>Empat keputusan portofolio pada skenario krisis 2030</h2>
+  <div class="hint" style="margin-bottom:8px">Klik kartu untuk melihat rincian keputusan</div>
+  <div class="grid g4" id="ringkas">
+    <div class="card clickable" data-k="0"><span class="pill p-keep">PERTAHANKAN</span><h3 style="margin-top:8px">Susu pasteurisasi</h3><p><b>Cash cow</b> · pangsa relatif 1,25×</p></div>
+    <div class="card clickable" data-k="1"><span class="pill p-sel">SELEKTIF</span><h3 style="margin-top:8px">Yogurt</h3><p><b>Question mark</b> · tumbuh 8%</p></div>
+    <div class="card clickable" data-k="2"><span class="pill p-hold">TANGGUHKAN</span><h3 style="margin-top:8px">Keju segar</h3><p><b>Dog</b> · pasar −6%, pangsa 0,40×</p></div>
+    <div class="card clickable" data-k="3"><span class="pill p-up">TINGKATKAN</span><h3 style="margin-top:8px">Kompos ternak</h3><p><b>Star</b> · tumbuh 12%, pangsa 1,30×</p></div>
+  </div>
+  <div class="card" id="ringkasDetail" style="margin-top:16px;min-height:96px"><p>Pilih salah satu kartu di atas.</p></div>
+  <div class="inti"><b>INTI</b>Jaga akses susu terjangkau, lindungi kas, dan perluas hanya setelah penjualan, mutu, dan margin terbukti dengan data.</div>
+</section>
+
+<!-- 4 SECTION 1 -->
+<section class="slide section" data-title="01 Pendahuluan">
+  <div class="no">01</div><h1>Pendahuluan</h1><p>Mengapa susu dan kompos, apa yang ditanyakan, dan bagaimana kami menilainya</p>
+</section>
+
+<!-- 5 LATAR -->
+<section class="slide" data-title="Latar belakang">
+  <div class="kicker">Latar belakang</div><h2>Susu dan pupuk adalah komoditas prioritas yang belum digarap</h2>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:22px">
+    <div>
+      <div class="grid g3">
+        <div class="card"><div class="big">26 juta</div><p>penduduk Wilayah C; alam mendukung peternakan, air dinilai baik</p></div>
+        <div class="card"><div class="big">2029</div><p>target pemerintah untuk pemenuhan kebutuhan pangan</p></div>
+        <div class="card"><div class="big">2031</div><p>rencana ekspor pangan sebagai arah jangka menengah</p></div>
+      </div>
+      <div class="card" style="margin-top:14px"><p><b>Kendala:</b> sebagian wilayah C berkonektivitas terbatas.<br><b>Implikasi:</b> unit pengolahan di koridor yang mudah diakses, dengan titik pengumpulan susu dekat peternak.</p></div>
+    </div>
+    <div class="card"><h3>Peta enam perusahaan dalam kasus</h3>
+      <div class="hint" style="margin-bottom:8px">Klik sebuah kategori untuk melihat siapa yang menggarap</div>
+      <div class="tabs" id="peta">
+        <button data-c="Daging sapi: 3 perusahaan" class="on">Daging sapi</button><button data-c="Daging ayam: 2 perusahaan">Daging ayam</button><button data-c="Telur: 1 perusahaan">Telur</button>
+        <button data-c="Susu olahan: belum ada pemain" style="border-color:var(--accent)">Susu olahan</button><button data-c="Pupuk / kompos: belum ada pemain" style="border-color:var(--accent)">Pupuk / kompos</button>
+      </div>
+      <div class="out" id="petaOut"><div class="v" style="font-size:24px">Daging sapi: 3 perusahaan</div></div>
+    </div>
+  </div>
+  <div class="inti"><b>INTI</b>Peluang: mengolah susu peternak dan memanfaatkan kotorannya menjadi kompos, dua komoditas prioritas tanpa pemain dalam kasus.</div>
+</section>
+
+<!-- 6 RUMUSAN -->
+<section class="slide" data-title="Rumusan masalah">
+  <div class="kicker">Rumusan masalah</div><h2>Lima pertanyaan, lima alat analisis</h2>
+  <div class="hint" style="margin-bottom:8px">Klik pertanyaan untuk membuka alat analisisnya</div>
+  <div class="grid" style="gap:10px" id="rumusan">
+    <div class="card clickable row" data-t="Profil wilayah dan perusahaan"><div class="avatar">1</div><div style="flex:1"><h3 style="margin:0">Usaha dan produk apa yang layak dikembangkan di Wilayah C?</h3></div><span class="chip" style="visibility:hidden">alat</span></div>
+    <div class="card clickable row" data-t="Business Model Canvas + VRIO"><div class="avatar">2</div><div style="flex:1"><h3 style="margin:0">Bagaimana model bisnis dan sumber daya pendukungnya?</h3></div><span class="chip" style="visibility:hidden">alat</span></div>
+    <div class="card clickable row" data-t="Lima P strategi Mintzberg"><div class="avatar">3</div><div style="flex:1"><h3 style="margin:0">Bagaimana strategi dirumuskan, dijalankan, dan dievaluasi?</h3></div><span class="chip" style="visibility:hidden">alat</span></div>
+    <div class="card clickable row" data-t="Uji margin produk–rute"><div class="avatar">4</div><div style="flex:1"><h3 style="margin:0">Bagaimana pasar C, A, dan B diperluas setelah tahun pertama?</h3></div><span class="chip" style="visibility:hidden">alat</span></div>
+    <div class="card clickable row" data-t="Matriks BCG + analisis kas"><div class="avatar">5</div><div style="flex:1"><h3 style="margin:0">Bagaimana portofolio dan operasi disesuaikan pada Juni 2030?</h3></div><span class="chip" style="visibility:hidden">alat</span></div>
+  </div>
+  <div class="inti"><b>INTI</b>Angka biaya, volume, pangsa relatif, dan batas kendali adalah asumsi analitis untuk menguji keputusan, bukan data aktual.</div>
+</section>
+
+<!-- 7 HORIZON -->
+<section class="slide" data-title="Tiga horizon penilaian">
+  <div class="kicker">Pendekatan analisis</div><h2>Tiga horizon penilaian, dari operasi awal sampai uji krisis</h2>
+  <div class="tabs" id="hz">
+    <button class="on" data-p="0">H1 · Okt 2026 – Sep 2027</button><button data-p="1">H2 · Okt 2027 – 2029</button><button data-p="2">H3 · 30 Juni 2030</button><button data-p="3">→ 2031</button>
+  </div>
+  <div class="panel on"><div class="card"><h3>H1 · Beroperasi di C</h3><p style="font-size:17px">Pasokan, produksi, dan penjualan awal di C stabil.</p></div></div>
+  <div class="panel"><div class="card"><h3>H2 · Ekspansi ke A dan B</h3><p style="font-size:17px">Uji komersial bertahap; serapan susu mitra naik menuju target pangan 2029.</p></div></div>
+  <div class="panel"><div class="card"><h3>H3 · Uji krisis</h3><p style="font-size:17px">Daya beli C turun, biaya naik, rute C–A terganggu: restrukturisasi portofolio.</p></div></div>
+  <div class="panel"><div class="card"><h3>2031 · Validasi ekspor</h3><p style="font-size:17px">Hanya produk yang lulus mutu, biaya, dan syarat pasar tujuan.</p></div></div>
+  <h3 style="margin:18px 0 8px;font-family:var(--serif)">Ukuran keberhasilan</h3>
+  <div class="grid g4"><div class="card"><b>Keterjangkauan</b></div><div class="card"><b>Pemenuhan pesanan</b></div><div class="card"><b>Mutu produk</b></div><div class="card"><b>Kontribusi kas</b></div></div>
+  <div class="inti"><b>INTI</b>Pertanyaan kunci: apakah strategi yang tepat saat usaha tumbuh masih layak ketika asumsi awal berubah?</div>
+</section>
+
+<!-- 8 SECTION 2 -->
+<section class="slide section" data-title="02 Analisis">
+  <div class="no">02</div><h1>Analisis</h1><p>Pilihan usaha, model bisnis, strategi tahun pertama, dan ekspansi pasar</p>
+</section>
+
+<!-- 9 WILAYAH -->
+<section class="slide" data-title="Peran wilayah C, A, B">
+  <div class="kicker">2.1 Pemilihan usaha</div><h2>Produksi di C, pasar diperluas bertahap ke A dan B</h2>
+  <div class="tabs" id="wil"><button class="on">C · Basis usaha</button><button>A · Pasar terbesar</button><button>B · Pasar terhubung</button></div>
+  <div class="panel on"><div class="grid g2"><div class="card"><div class="grid g2"><div><div class="big">26 juta</div><p>penduduk</p></div><div><div class="big">Rp4 juta</div><p>UMR</p></div></div><p style="margin-top:10px">Lahan relatif datar; sebagian akses terbatas.</p></div><div class="card"><span class="lbl">Peran yang diusulkan</span><p style="font-size:17px">Basis pengolahan, pengumpulan susu, pasar awal, kemitraan kompos.</p></div></div></div>
+  <div class="panel"><div class="grid g2"><div class="card"><div class="grid g2"><div><div class="big">28 juta</div><p>penduduk</p></div><div><div class="big">Rp3 juta</div><p>UMR</p></div></div><p style="margin-top:10px">Berbukit; peternakan dan air mendukung.</p></div><div class="card"><span class="lbl">Peran yang diusulkan</span><p style="font-size:17px">Pasar ritel dan institusi; lokasi penjajakan pemasok susu cadangan.</p></div></div></div>
+  <div class="panel"><div class="grid g2"><div class="card"><div class="grid g2"><div><div class="big">13 juta</div><p>penduduk</p></div><div><div class="big">Rp5 juta</div><p>UMR</p></div></div><p style="margin-top:10px">Infrastruktur terhubung; mendukung industri.</p></div><div class="card"><span class="lbl">Peran yang diusulkan</span><p style="font-size:17px">Pasar institusi dan titik transit sewa setelah volume pengiriman teruji.</p></div></div></div>
+  <div class="inti"><b>INTI</b>Lokasi pabrik di C dipilih dari waktu angkut aktual dari peternak, utilitas, akses cuaca buruk, dan biaya operasi total.</div>
+</section>
+
+<!-- 10 PRODUK -->
+<section class="slide" data-title="Pemilihan produk">
+  <div class="kicker">2.1 Pemilihan produk</div><h2>Empat produk dari satu bahan baku, plus lini limbah</h2>
+  <div class="tabs" id="prod"><button class="on">Susu pasteurisasi</button><button>Yogurt</button><button>Keju segar</button><button>Kompos ternak</button></div>
+  <div class="panel on"><div class="card"><span class="pill p-keep">PRODUK UTAMA</span><span class="lbl">Pembeli awal</span><p>Toko pangan dan koperasi konsumen C</p><span class="lbl">Peran</span><p>Ukuran ekonomis mendukung keterjangkauan dan pembelian ulang</p><span class="lbl">Yang diukur</span><p>Liter lulus penerimaan, % terjual, pembelian ulang, retur</p></div></div>
+  <div class="panel"><div class="card"><span class="pill p-sel">UJI VARIAN</span><span class="lbl">Pembeli awal</span><p>Ritel berpendingin dan katering</p><span class="lbl">Peran</span><p>Bahan baku dan fasilitas sama; volume mengikuti pesanan dan laju jual</p><span class="lbl">Yang diukur</span><p>Varian, ukuran, kesediaan membayar</p></div></div>
+  <div class="panel"><div class="card"><span class="pill p-hold">UJI SEGMEN</span><span class="lbl">Pembeli awal</span><p>Toko roti dan jasa boga</p><span class="lbl">Peran</span><p>Segmen bernilai tambah dengan produksi terbatas berdasarkan pesanan</p><span class="lbl">Yang diukur</span><p>Pesanan jasa boga yang pasti</p></div></div>
+  <div class="panel"><div class="card"><span class="pill p-up">LINI TERPISAH</span><span class="lbl">Pembeli awal</span><p>Koperasi tani dan pembibitan</p><span class="lbl">Peran</span><p>Kotoran ternak mitra diolah terpisah dari fasilitas pangan</p><span class="lbl">Yang diukur</span><p>Tonase sesuai spesifikasi, biaya angkut/ton, serapan disepakati</p></div></div>
+  <div class="inti"><b>INTI</b>Tiga lini susu berbagi pengadaan, laboratorium, dan jadwal pengemasan; kompos dinilai per kontrak di jalur sendiri.</div>
+</section>
+
+<!-- 11 BMC -->
+<section class="slide" data-title="Business Model Canvas">
+  <div class="kicker">2.2 Model bisnis</div><h2 style="margin-bottom:10px">Business Model Canvas PT Pangan Lestari C</h2>
+  <div class="hint" style="margin-bottom:6px">Arahkan kursor ke kotak untuk menyorotnya</div>
+  <style>
+    #bmc{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr .7fr;gap:8px;flex:1;margin-bottom:10px}
+    #bmc div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.35;transition:.15s}
+    #bmc div:hover{background:var(--green2);border-color:var(--green);transform:scale(1.03);z-index:2}
+    #bmc b{display:block;font-size:10px;letter-spacing:.1em;color:var(--accent);margin-bottom:3px}
+  </style>
+  <div id="bmc">
+    <div style="grid-row:1/3"><b>MITRA UTAMA</b>Koperasi peternak C<br>Calon pemasok A (setelah audit)<br>Laboratorium<br>Operator logistik dingin<br>Ritel<br>Mitra pengomposan</div>
+    <div><b>AKTIVITAS UTAMA</b>Pengumpulan dan uji susu · Produksi dan pengemasan · Pengiriman dingin · Awasi mutu kompos mitra</div>
+    <div style="grid-row:1/3;background:var(--green2)"><b>PROPOSISI NILAI</b>Susu harian terjangkau<br><br>Yogurt dan keju segar dengan mutu tercatat per bets<br><br>Kompos bermutu konsisten sesuai spesifikasi pembeli</div>
+    <div><b>HUBUNGAN PELANGGAN</b>Jadwal pengisian stok · Keluhan dan penarikan bets · Kontrak volume dan mutu</div>
+    <div style="grid-row:1/3"><b>SEGMEN PELANGGAN</b>Koperasi dan ritel lokal<br>Katering dan toko roti<br>Koperasi tani dan pembibitan</div>
+    <div><b>SUMBER DAYA UTAMA</b>Peternak mitra · Fasilitas dan tim mutu · Kendaraan dingin sewa · Data jual dan lacak bets</div>
+    <div><b>SALURAN</b>Ritel berpendingin · Penjualan institusi langsung · Distributor saprotan</div>
+    <div style="grid-column:1/3"><b>STRUKTUR BIAYA</b>Susu mentah, kemasan, tenaga kerja, energi, laboratorium · Pengiriman, retur dan susut, biaya kompos mitra</div>
+    <div style="grid-column:3/6"><b>ARUS PENDAPATAN</b>Penjualan susu dan yogurt; pesanan keju · Kompos per karung atau kontrak curah</div>
+  </div>
+  <div class="inti"><b>INTI</b>Janji susu ekonomis bergantung pada tiga hal sekaligus: jadwal pasokan, pendingin di gerai, dan muatan rute yang memadai.</div>
+</section>
+
+<!-- 12 KANAL + KAS -->
+<section class="slide" data-title="Analisis model bisnis: kanal dan kas">
+  <div class="kicker">2.2 Analisis model bisnis</div><h2>Dua kanal penjualan, dua profil kas yang berbeda</h2>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:20px">
+    <div>
+      <div class="tabs" id="kanal"><button class="on">Ritel</button><button>Institusi</button></div>
+      <div class="panel on"><div class="card"><span class="lbl" style="margin-top:0">Kelebihan</span><p>Transaksi kecil yang berulang; kas masuk lebih cepat</p><span class="lbl">Tantangan</span><p>Volume harian berfluktuasi; risiko retur produk mendekati kedaluwarsa</p></div></div>
+      <div class="panel"><div class="card"><span class="lbl" style="margin-top:0">Kelebihan</span><p>Kepastian volume melalui kontrak</p><span class="lbl">Tantangan</span><p>Termin pembayaran bisa lebih panjang sehingga kas tertahan</p></div></div>
+      <div class="card" style="margin-top:12px"><h3>Jika distributor hanya mau volume besar di awal</h3><p>Tawarkan kenaikan kuota bertahap berdasarkan realisasi penjualan, bukan komitmen volume penuh sejak hari pertama.</p></div>
+    </div>
+    <div class="card"><h3>Selang kas (simulasi)</h3>
+      <div class="ctrl"><label>Hari bayar ke peternak <span id="kb1">7</span></label><input type="range" id="kHB" min="0" max="30" value="7"></div>
+      <div class="ctrl"><label>Hari terima dari pelanggan <span id="kb2">30</span></label><input type="range" id="kHT" min="0" max="90" value="30"></div>
+      <div class="out warn" id="kasOut"></div>
+      <p class="hint" style="margin-top:8px">Hasilnya menetapkan: (1) batas kredit per pelanggan, (2) uang muka pesanan besar, (3) jadwal penagihan per kanal.</p>
+    </div>
+  </div>
+  <div class="inti"><b>INTI</b>Usaha susu bisa untung di atas kertas tetapi kehabisan kas: peternak dibayar lebih dulu daripada pelanggan membayar.</div>
+</section>
+
+<!-- 13 VRIO -->
+<section class="slide" data-title="VRIO">
+  <div class="kicker">2.2.1 Uji sumber daya strategis</div><h2>VRIO: keunggulan paling potensial ada pada pasokan dan data</h2>
+  <div class="hint" style="margin-bottom:6px">Klik baris untuk membaca implikasinya</div>
+  <table><thead><tr><th>Sumber daya</th><th>V</th><th>R</th><th>I</th><th>O</th><th>Pembacaan VRIO</th></tr></thead><tbody id="vrio">
+    <tr class="rowc" data-i="Standar layanan yang dapat ditiru"><td>Peralatan pengolahan dan pendingin</td><td>Ya</td><td>Tidak</td><td>Tidak</td><td>Ya*</td><td><b>Paritas kompetitif</b></td></tr>
+    <tr class="rowc" data-i="Unggul bila pemasok andal dan data dipakai rutin"><td>Jaringan pemasok dan riwayat mutu bets</td><td>Ya</td><td>Uji</td><td>Uji</td><td>Ya*</td><td><b>Potensi keunggulan berkelanjutan</b></td></tr>
+    <tr class="rowc" data-i="Menekan kebutuhan modal dan ketidakpastian serapan"><td>Kontrak pengomposan dan serapan lokal</td><td>Ya</td><td>Uji</td><td>Tidak</td><td>Ya*</td><td><b>Potensi keunggulan sementara</b></td></tr>
+  </tbody></table>
+  <div class="out" id="vrioOut" style="margin-top:12px"><div class="n" style="font-size:15px">Implikasi: pilih satu baris di atas.</div></div>
+  <p class="hint" style="margin-top:8px">*Kesiapan organisasi masih dirancang; penilaian adalah hipotesis awal, divalidasi lewat audit pemasok dan perbandingan layanan pesaing. Organized dibuktikan dengan wewenang jelas: siapa menyetujui penerimaan bahan, siapa menahan produk, siapa menutup temuan audit.</p>
+  <div class="card" style="margin-top:8px;padding:10px 14px"><p><b>Risiko kompos:</b> bila mutu hanya bergantung pada satu mitra, usaha rentan saat kapasitas mitra turun. Kontrak mengatur audit, jadwal, dan produk gagal spesifikasi.</p></div>
+  <div class="inti"><b>INTI</b>Mesin bisa dibeli pesaing. Yang sulit ditiru adalah pasokan andal yang terhubung dengan data mutu setiap bets.</div>
+</section>
+
+<!-- 14 LIMA P -->
+<section class="slide" data-title="Lima P Mintzberg">
+  <div class="kicker">2.3 Perumusan, implementasi, evaluasi</div><h2>Lima P strategi Mintzberg diterapkan pada usaha susu dan kompos</h2>
+  <div class="tabs" id="lima"><button class="on">Plan</button><button>Ploy</button><button>Pattern</button><button>Position</button><button>Perspective</button></div>
+  <style>.lp{display:none}.lp.on{display:grid;animation:in .25s ease}</style>
+  <div class="lp on grid g3"><div class="card"><span class="lbl" style="margin-top:0">Perumusan</span><p>Stabilkan pasokan dan penjualan di C sebelum ekspansi</p></div><div class="card"><span class="lbl" style="margin-top:0">Implementasi</span><p>Kontrak pemasok, uji produksi, rute percontohan</p></div><div class="card"><span class="lbl" style="margin-top:0">Evaluasi</span><p>Capaian penjualan, margin, kesiapan pasokan per tahap</p></div></div>
+  <div class="lp grid g3"><div class="card"><span class="lbl" style="margin-top:0">Perumusan</span><p>Amankan titik jual prioritas lewat pengisian stok terjadwal</p></div><div class="card"><span class="lbl" style="margin-top:0">Implementasi</span><p>Uji jual ke ritel yang punya pendingin dan mau berbagi data</p></div><div class="card"><span class="lbl" style="margin-top:0">Evaluasi</span><p>Pemesanan ulang, retur, margin per gerai</p></div></div>
+  <div class="lp grid g3"><div class="card"><span class="lbl" style="margin-top:0">Perumusan</span><p>Biasakan produksi direncanakan dari pesanan dan data jual</p></div><div class="card"><span class="lbl" style="margin-top:0">Implementasi</span><p>Tinjau permintaan mingguan, umur simpan, persediaan gerai</p></div><div class="card"><span class="lbl" style="margin-top:0">Evaluasi</span><p>Deviasi perkiraan, susut, kepatuhan jadwal tinjau</p></div></div>
+  <div class="lp grid g3"><div class="card"><span class="lbl" style="margin-top:0">Perumusan</span><p>Susu ekonomis sebagai inti; nilai tambah di segmen terpilih</p></div><div class="card"><span class="lbl" style="margin-top:0">Implementasi</span><p>Kemasan ekonomis, yogurt selektif, keju sesuai pesanan</p></div><div class="card"><span class="lbl" style="margin-top:0">Evaluasi</span><p>Harga per unit, pembelian ulang, margin per kanal</p></div></div>
+  <div class="lp grid g3"><div class="card"><span class="lbl" style="margin-top:0">Perumusan</span><p>Mutu pangan dan pemanfaatan limbah jadi dasar keputusan</p></div><div class="card"><span class="lbl" style="margin-top:0">Implementasi</span><p>Tim mutu berwenang menahan bets; audit alur kompos mitra</p></div><div class="card"><span class="lbl" style="margin-top:0">Evaluasi</span><p>Ketertelusuran, hasil audit, penerimaan kompos</p></div></div>
+  <div class="inti"><b>INTI</b>Perspektif mutu memberi tim dasar menahan bets yang gagal kriteria, termasuk saat permintaan sedang tinggi.</div>
+</section>
+
+<!-- 15 RANTAI NILAI -->
+<section class="slide" data-title="Rantai nilai">
+  <div class="kicker">2.3.1 Prioritas rantai nilai</div><h2>Setiap tahap mencatat bukti yang bisa diperiksa</h2>
+  <div class="grid g4" id="rn">
+    <div class="card clickable" data-t="Catat asal, waktu ambil, dan hasil uji penerimaan susu"><span class="pill p-keep">TIM OPERASI</span><h3 style="margin-top:8px">Pengadaan</h3></div>
+    <div class="card clickable" data-t="Kaitkan bahan masuk dengan kode bets; setujui pelepasan produk"><span class="pill p-sel">TIM MUTU</span><h3 style="margin-top:8px">Produksi</h3></div>
+    <div class="card clickable" data-t="Jadwalkan kiriman sesuai kapasitas rantai dingin"><span class="pill p-up">LOGISTIK</span><h3 style="margin-top:8px">Distribusi</h3></div>
+    <div class="card clickable" data-t="Catat permintaan dan retur sebagai dasar volume produksi"><span class="pill p-hold">TIM PENJUALAN</span><h3 style="margin-top:8px">Penjualan</h3></div>
+  </div>
+  <div class="out" id="rnOut" style="margin:12px 0"><div class="n" style="font-size:15px">Klik tahap untuk melihat bukti yang dicatat. Siklus umpan balik: data retur dan permintaan dari penjualan kembali ke perencanaan produksi.</div></div>
+  <div class="grid g2">
+    <div class="card"><h3>Lini kompos melalui mitra</h3><ul><li>Mitra mengelola bahan masuk, proses, dan uji mutu</li><li>PT Pangan Lestari C mengaudit asal bahan dan cek spesifikasi sebelum menerima</li><li>Kontrak membagi tanggung jawab produk gagal spesifikasi dan ongkos kirim</li></ul></div>
+    <div class="card"><h3>Titik rawan: kegiatan yang dialihkan ke mitra</h3><ul><li>Logistik sewa: kondisi angkut, keterlambatan, serah terima</li><li>Pengomposan: catatan bahan masuk, hasil periksa, bukti volume terserap</li><li>Tanggung jawab tertulis = biaya layanan sebenarnya terlihat</li></ul></div>
+  </div>
+  <div class="inti"><b>INTI</b>Yang dialihkan ke mitra tetap menjadi risiko perusahaan; kontrak dan catatan serah terima adalah alat kendalinya.</div>
+</section>
+
+<!-- 16 ROADMAP -->
+<section class="slide" data-title="Roadmap tahun pertama">
+  <div class="kicker">2.3.2 Implementasi tahun pertama</div><h2>Roadmap Okt 2026 – Sep 2027 dengan tiga titik keputusan</h2>
+  <div class="grid g4" id="road">
+    <div class="card clickable" data-k="0"><span class="chip">Okt–Des 2026</span><h3 style="margin-top:8px">1 · Persiapan</h3></div>
+    <div class="card clickable" data-k="1"><span class="chip">Jan–Mar 2027</span><h3 style="margin-top:8px">2 · Peluncuran terbatas</h3></div>
+    <div class="card clickable" data-k="2"><span class="chip">Apr–Jun 2027</span><h3 style="margin-top:8px">3 · Uji produk olahan</h3></div>
+    <div class="card clickable" data-k="3"><span class="chip">Jul–Sep 2027</span><h3 style="margin-top:8px">4 · Siap ekspansi</h3></div>
+  </div>
+  <div class="card" id="roadOut" style="margin-top:14px;min-height:190px"><p>Klik satu fase untuk melihat kegiatan, penanggung jawab, dan titik keputusan.</p></div>
+  <div class="inti"><b>INTI</b>Tidak ada ekspansi tanpa bukti: setiap kuartal ditutup dengan keputusan berbasis data, bukan target kalender.</div>
+</section>
+
+<!-- 17 INDIKATOR -->
+<section class="slide" data-title="Pengendalian dan membaca indikator">
+  <div class="kicker">2.3.2 Pengendalian</div><h2>Lima batas kendali dan cara membacanya</h2>
+  <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:18px">
+    <div>
+      <div class="hint" style="margin-bottom:6px">Klik batas kendali untuk melihat tindakan ketika menyimpang</div>
+      <div class="grid g5" id="kendali" style="gap:8px">
+        <div class="card clickable" data-t="Perbaiki jadwal, kapasitas armada, atau gabung rute" style="padding:10px"><div class="big" style="font-size:24px">≥95%</div><p style="font-size:12px">Pengiriman tepat waktu dan lengkap</p></div>
+        <div class="card clickable" data-t="Tahan bets, telusuri penyebab, tarik bila perlu" style="padding:10px"><div class="big" style="font-size:24px">100%</div><p style="font-size:12px">Bets dilepas punya riwayat dan persetujuan mutu</p></div>
+        <div class="card clickable" data-t="Perbaiki perkiraan, frekuensi kirim, ukuran pesanan" style="padding:10px"><div class="big" style="font-size:24px">≤3%</div><p style="font-size:12px">Retur dan susut produk dingin per bulan</p></div>
+        <div class="card clickable" data-t="Revisi harga, minimum pesanan, alihkan rute" style="padding:10px"><div class="big" style="font-size:24px">3 bln</div><p style="font-size:12px">Margin produk–rute positif berturut-turut</p></div>
+        <div class="card clickable" data-t="Tunda investasi, percepat tagih, beli sesuai pesanan" style="padding:10px"><div class="big" style="font-size:24px">13 mgg</div><p style="font-size:12px">Proyeksi saldo kas tetap positif</p></div>
+      </div>
+      <div class="out warn" id="kendaliOut" style="margin-top:10px"><div class="n" style="font-size:14px"><b>Jika menyimpang:</b> pilih satu batas di atas.</div></div>
+      <div class="card" style="margin-top:10px;padding:10px 14px"><p><b>Ritme evaluasi.</b> Harian: mutu dan pemenuhan pesanan · Bulanan: margin kontribusi, retur, arus kas · Triwulanan: kelanjutan produk, kapasitas, wilayah</p></div>
+    </div>
+    <div class="card"><h3>Kalkulator indikator (simulasi)</h3>
+      <div class="ctrl"><label>Pengiriman dalam sebulan <span id="iN">100</span></label><input type="range" id="iNr" min="20" max="300" value="100"></div>
+      <div class="ctrl"><label>Terlambat <span id="iL">4</span></label><input type="range" id="iLr" min="0" max="30" value="4"></div>
+      <div class="ctrl"><label>Tidak lengkap <span id="iT">2</span></label><input type="range" id="iTr" min="0" max="30" value="2"></div>
+      <div class="ctrl"><label>Satu pesanan terlambat sekaligus tidak lengkap <span id="iB">0</span></label><input type="range" id="iBr" min="0" max="10" value="0"></div>
+      <div class="out" id="iOut"></div>
+      <p class="hint" style="margin-top:6px">Pesanan yang terlambat sekaligus tidak lengkap dihitung satu kegagalan. Bandingkan retur: 40 L dari 1.000 L = 4%, telusuri alasan sebelum bertindak.</p>
+    </div>
+  </div>
+  <div class="inti"><b>INTI</b>Batas kendali adalah target internal simulasi; angka awalnya diverifikasi dengan data operasi.</div>
+</section>
+
+<!-- 18 EKSPANSI -->
+<section class="slide" data-title="Perluasan pasar dan uji muatan">
+  <div class="kicker">2.4 Perluasan pasar · 2.4.1 Uji kelayakan</div><h2>Mulai Oktober 2027: perdalam C, uji A dan B bertahap</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div>
+      <div class="tabs" id="eks"><button class="on">C</button><button>A</button><button>B</button></div>
+      <div class="panel on"><div class="card"><span class="lbl" style="margin-top:0">Produk dan saluran</span><p>Susu dan yogurt lewat koperasi dan ritel berpendingin; kompos lewat koperasi tani</p><span class="lbl">Syarat perluasan</span><p>Tambah gerai di sekitar rute aktif; pesanan gabungan untuk area sulit dijangkau</p></div></div>
+      <div class="panel"><div class="card"><span class="lbl" style="margin-top:0">Produk dan saluran</span><p>Susu dan yogurt lewat distributor berpendingin; kompos lewat distributor pertanian</p><span class="lbl">Syarat perluasan</span><p>Uji rute C–A; minimum pesanan dan jadwal konsolidasi; audit pemasok A terpisah</p></div></div>
+      <div class="panel"><div class="card"><span class="lbl" style="margin-top:0">Produk dan saluran</span><p>Susu untuk institusi, yogurt di ritel terpilih, keju lewat jasa boga</p><span class="lbl">Syarat perluasan</span><p>Pelanggan berjadwal; logistik sewa; uji transit B bila volume A+B cukup</p></div></div>
+      <p class="hint" style="margin-top:8px">A dan B berjarak sama dari C; ongkos ditetapkan setelah waktu tempuh, muatan, dan pendinginan diukur. Uji 3 bulan pertama: penjualan bersih, pembelian ulang, mutu kirim, margin per produk–rute.</p>
+    </div>
+    <div class="card"><h3>Satu perjalanan baru layak bila muatannya cukup</h3>
+      <div class="ctrl"><label>Biaya satu perjalanan (Rp) <span id="mB">900000</span></label><input type="range" id="mBr" min="300000" max="1500000" step="50000" value="900000"></div>
+      <div class="ctrl"><label>Batas angkut yang dapat ditanggung (Rp/liter) <span id="mC">1800</span></label><input type="range" id="mCr" min="800" max="3000" step="50" value="1800"></div>
+      <div class="ctrl"><label>Pesanan (liter) <span id="mL">350</span></label><input type="range" id="mLr" min="100" max="1000" step="10" value="350"></div>
+      <div class="out" id="mOut"></div>
+    </div>
+  </div>
+  <div class="inti"><b>INTI</b>Di 350 liter biaya angkut naik ke ±Rp2.571/liter (+43%): masalahnya kepadatan muatan, bukan permintaan pasar.</div>
+</section>
+
+<!-- 19 SECTION krisis -->
+<section class="slide section" data-title="2.5 Uji krisis 30 Juni 2030">
+  <div class="no">2.5</div><h1>Uji krisis 30 Juni 2030</h1><p>Portofolio dan struktur operasi diuji ketika tiga asumsi awal berubah sekaligus</p>
+</section>
+
+<!-- 20 GUNCANGAN -->
+<section class="slide" data-title="Tiga guncangan">
+  <div class="kicker">2.5 Skenario krisis</div><h2>Tiga guncangan menekan volume, margin, dan modal kerja</h2>
+  <div class="grid g3" id="gc">
+    <div class="card clickable" data-t="Bandingkan transaksi tahun ini vs periode sama tahun lalu, per ukuran kemasan dan kanal; lihat harga bersih setelah potongan dan promosi."><span class="pill p-sel">1 · PERMINTAAN</span><h3 style="margin-top:8px">Daya beli C turun</h3><p>Volume per transaksi turun atau konsumen bergeser ke kemasan ekonomis</p></div>
+    <div class="card clickable" data-t="Tim pengadaan menelusuri kenaikan per unit produksi untuk tiap produk."><span class="pill p-up">2 · BIAYA</span><h3 style="margin-top:8px">Biaya bahan baku naik</h3><p>Harga susu dan bahan penunjang per unit naik (simulasi: +10%)</p></div>
+    <div class="card clickable" data-t="Tim logistik memisahkan biaya yang ikut durasi (kendaraan, pendingin) dan biaya tetap per perjalanan."><span class="pill p-hold">3 · DISTRIBUSI</span><h3 style="margin-top:8px">Akses C–A terganggu</h3><p>Kiriman ke A dialihkan lewat B; waktu tempuh +40%</p></div>
+  </div>
+  <div class="out" id="gcOut" style="margin-top:14px"><span class="lbl" style="margin-top:0">Yang diukur</span><div class="n" style="font-size:15px">Klik satu guncangan.</div></div>
+  <div class="card" style="margin-top:12px"><b>Dampak dihitung pada:</b> volume penjualan · margin kontribusi · kebutuhan modal kerja</div>
+  <div class="inti"><b>INTI</b>Ketiganya bekerja lewat komponen berbeda, jadi harus diukur terpisah sebelum memutuskan produk mana dipotong.</div>
+</section>
+
+<!-- 21 BCG -->
+<section class="slide" data-title="Matriks BCG interaktif">
+  <div class="kicker">2.5.1 Pemetaan portofolio</div><h2 style="margin-bottom:8px">Matriks BCG semester I 2030 (pasar gabungan A, B, C)</h2>
+  <div class="grid" style="grid-template-columns:600px 1fr;gap:18px;flex:1;min-height:0">
+    <svg id="bcg" viewBox="0 0 600 400" style="background:var(--card);border:1px solid var(--line);border-radius:12px;width:600px;height:400px"></svg>
+    <div>
+      <div class="card" style="padding:12px 14px">
+        <div class="row" style="margin-bottom:8px"><b>Uji sensitivitas · produk:</b>
+          <select id="bSel"><option value="0">Susu pasteurisasi</option><option value="1">Yogurt</option><option value="2">Keju segar</option><option value="3" selected>Kompos ternak</option></select>
+          <button id="bReset" style="font:600 12px var(--sans);padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer">Reset</button></div>
+        <div class="ctrl"><label>Pertumbuhan pasar <span id="bGv">12%</span></label><input type="range" id="bG" min="-15" max="25" step="1" value="12"></div>
+        <div class="ctrl" style="margin-bottom:4px"><label>Pangsa relatif <span id="bSv">1,30×</span></label><input type="range" id="bS" min="20" max="200" step="1" value="130"></div>
+      </div>
+      <div class="out" id="bOut" style="margin-top:10px;padding:12px 16px"></div>
+      <table style="margin-top:10px;font-size:12px"><thead><tr><th>Kategori</th><th>Pasar (ton)</th><th>Tim : pesaing</th><th>Tumbuh</th><th>Pangsa</th></tr></thead><tbody id="bTab"></tbody></table>
+    </div>
+  </div>
+  <p class="hint" style="margin:6px 0">Ukuran lingkaran = volume penjualan tim. Semua angka simulasi. Coba: kompos tumbuh 4% → cash cow; pangsa susu 0,95× → putuskan dari margin dan perputaran kas.</p>
+  <div class="inti"><b>INTI</b>BCG memberi arah alokasi; keputusan akhir tetap diuji dengan margin per rute, biaya yang dapat dihindari, dan kas.</div>
+</section>
+
+<!-- 22 DAMPAK BIAYA -->
+<section class="slide" data-title="Dampak biaya rute C–A">
+  <div class="kicker">2.5.2 Dampak biaya</div><h2>Rute C–A: margin per liter turun dari Rp2.000 ke minus</h2>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:18px">
+    <div class="card"><h3>Kalkulator margin per liter (simulasi)</h3>
+      <div class="ctrl"><label>Kenaikan biaya variabel produksi <span id="rV">10%</span></label><input type="range" id="rVr" min="0" max="25" value="10"></div>
+      <div class="ctrl"><label>Kenaikan waktu tempuh <span id="rT">40%</span></label><input type="range" id="rTr" min="0" max="100" value="40"></div>
+      <div class="ctrl"><label>Potongan harga / promosi <span id="rD">0%</span></label><input type="range" id="rDr" min="0" max="10" step="0.5" value="0"></div>
+      <table style="margin-top:6px"><thead><tr><th>Komponen per liter</th><th>Awal</th><th>Krisis</th></tr></thead><tbody id="rTab"></tbody></table>
+      <p class="hint" style="margin-top:6px">Ongkos angkut krisis = 2.000 + (kenaikan waktu × 60% × 2.000), karena 60% biaya angkut ikut durasi.</p>
+    </div>
+    <div>
+      <div class="out" id="rOut"></div>
+      <div class="grid g2" style="margin-top:12px"><div class="card"><div class="big" id="rBE" style="font-size:28px"></div><p>harga impas per liter</p></div><div class="card"><div class="big" id="rRoom" style="font-size:28px"></div><p>ruang potongan maksimum</p></div></div>
+      <div class="card" style="margin-top:12px"><div class="big" id="rSave" style="font-size:28px"></div><p>hemat angkut per liter yang dibutuhkan agar margin Rp1.000</p></div>
+    </div>
+  </div>
+  <div class="inti"><b>INTI</b>Potongan harga 5% saja sudah membuat setiap liter ke A merugi Rp330; promosi harga bukan jawaban di rute ini.</div>
+</section>
+
+<!-- 23 KEPUTUSAN RUTE + PORTOFOLIO -->
+<section class="slide" data-title="Keputusan rute dan portofolio">
+  <div class="kicker">2.5.2 Keputusan rute dan portofolio</div><h2>Aturan pelepasan produk ke rute A melalui B</h2>
+  <div class="grid" style="grid-template-columns:1fr 1.1fr;gap:18px">
+    <div class="card"><h3>Uji pelepasan (centang syarat)</h3>
+      <label class="row" style="margin:8px 0;font-size:14px"><input type="checkbox" class="rc"><span><b>Umur simpan sisa</b> cukup sampai produk diterima dan dijual di A</span></label>
+      <label class="row" style="margin:8px 0;font-size:14px"><input type="checkbox" class="rc"><span><b>Pemantauan suhu</b> terekam sepanjang jalan, termasuk pindah armada di B</span></label>
+      <label class="row" style="margin:8px 0;font-size:14px"><input type="checkbox" class="rc"><span><b>Margin</b> memenuhi ambang internal setelah biaya rute aktual</span></label>
+      <div class="out bad" id="rcOut" style="margin-top:10px"></div>
+      <p class="hint" style="margin-top:8px">Pelanggan berkontrak: periksa kewajiban tanggal, jumlah, spesifikasi sebelum mengubah volume. Prioritas 90 hari: layani C dan B dulu.</p>
+    </div>
+    <div>
+      <div class="tabs" id="kp"><button class="on">Susu</button><button>Yogurt</button><button>Keju</button><button>Kompos</button></div>
+      <div class="panel on"><div class="card"><span class="pill p-keep">PERTAHANKAN SEBAGAI INTI</span><h3 style="margin-top:8px">Susu pasteurisasi · Cash cow</h3><p>Fokus kemasan ekonomis dan rute yang menguntungkan; pesanan rutin menjaga utilisasi fasilitas.</p></div></div>
+      <div class="panel"><div class="card"><span class="pill p-sel">PERTAHANKAN SELEKTIF</span><h3 style="margin-top:8px">Yogurt · Question mark</h3><p>Kurangi varian; produksi ikut pesanan atau komitmen ritel; hentikan kanal dengan margin negatif berulang.</p></div></div>
+      <div class="panel"><div class="card"><span class="pill p-hold">TANGGUHKAN PRODUKSI REGULER</span><h3 style="margin-top:8px">Keju segar · Dog</h3><p>Penuhi atau negosiasikan kontrak berjalan; alihkan jam kerja dan kapasitas ke susu dan yogurt.</p></div></div>
+      <div class="panel"><div class="card"><span class="pill p-up">TINGKATKAN BERTAHAP</span><h3 style="margin-top:8px">Kompos ternak · Star</h3><p>Perluas kontrak serapan di C dan B; pakai kapasitas mitra setelah mutu, volume, dan biaya teruji.</p></div></div>
+      <div class="card" style="margin-top:10px;padding:10px 14px"><p>Jika satu syarat gagal: tahan pemesanan baru rute itu · arahkan pasokan ke pelanggan C dan B · konsolidasikan pesanan A melalui B dan tinjau biaya aktual.</p></div>
+    </div>
+  </div>
+  <div class="inti"><b>INTI</b>Aturan tertulis membuat keputusan harian konsisten; logika portofolio: lindungi yang menghasilkan kas, batasi yang belum terbukti, hentikan yang menguras kapasitas.</div>
+</section>
+
+<!-- 24 KEJU -->
+<section class="slide" data-title="Analisis penangguhan keju">
+  <div class="kicker">2.5.2 Analisis penangguhan keju</div><h2>Menangguhkan keju memperbaiki kas sekitar Rp6 juta per bulan</h2>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:18px">
+    <div class="card"><h3>Kapan biaya penyelesaian kontrak kembali?</h3>
+      <div class="ctrl"><label>Biaya penyelesaian kontrak (Rp juta) <span id="cB">9</span></label><input type="range" id="cBr" min="1" max="30" value="9"></div>
+      <div class="ctrl"><label>Perbaikan kas per bulan (Rp juta) <span id="cM">6</span></label><input type="range" id="cMr" min="1" max="15" value="6"></div>
+      <div class="out" id="cOut"></div>
+      <p class="hint" style="margin-top:6px">Dengan asumsi manfaat berulang tiap bulan. Angka simulasi dari makalah: 9 ÷ 6 = 1,5 bulan.</p>
+    </div>
+    <div class="card"><h3>Syarat keju diaktifkan kembali</h3><ul style="margin-top:8px"><li>Pesanan menutup biaya variabel, penyiapan khusus, dan risiko gagal kontrak</li><li>Pembelian ulang dan jadwal produksi tersedia</li></ul></div>
+  </div>
+  <div class="inti"><b>INTI</b>Biaya penyelesaian kontrak Rp9 juta kembali dalam sekitar 1,5 bulan (9 ÷ 6), dengan asumsi manfaat berulang tiap bulan.</div>
+</section>
+
+<!-- 25 RESTRUKTURISASI -->
+<section class="slide" data-title="Restrukturisasi">
+  <div class="kicker">2.5.2 Restrukturisasi</div><h2>Empat tuas restrukturisasi: operasi, biaya, dan modal kerja</h2>
+  <div class="grid g4" id="rs">
+    <div class="card clickable" data-t="Negosiasi ulang pasokan susu melalui kontrak volume bertahap."><div class="avatar">1</div><h3 style="margin-top:8px">Pengadaan</h3></div>
+    <div class="card clickable" data-t="Jadwal produksi mengikuti pesanan; kapasitas dialihkan hanya bila menambah kontribusi."><div class="avatar">2</div><h3 style="margin-top:8px">Produksi</h3></div>
+    <div class="card clickable" data-t="Kemasan kecil menurunkan harga per beli tetapi bisa menaikkan biaya per liter; bandingkan pembelian ulang, biaya kemasan, retur, margin."><div class="avatar">3</div><h3 style="margin-top:8px">Kemasan</h3></div>
+    <div class="card clickable" data-t="Piutang tertagih, pembelian susu yang dijanjikan, ongkos angkut, kewajiban kontrak keju; diperbarui tiap minggu."><div class="avatar">4</div><h3 style="margin-top:8px">Kas 13 minggu</h3></div>
+  </div>
+  <div class="out" id="rsOut" style="margin:14px 0"><div class="n" style="font-size:15px">Klik satu tuas.</div></div>
+  <div class="card"><h3>Rapat bulanan semester II 2030</h3><div class="grid g3"><p><b>Tim mutu:</b> menilai rute melalui B</p><p><b>Keuangan:</b> meninjau kontribusi dan kas</p><p><b>Pemasaran:</b> memeriksa pemenuhan kontrak</p></div></div>
+  <div class="inti"><b>INTI</b>Jika proyeksi kas 13 minggu negatif: sesuaikan volume pengadaan dan tunda pengeluaran yang belum terikat kontrak.</div>
+</section>
+
+<!-- 26 SECTION 3 -->
+<section class="slide section" data-title="03 Evaluasi dan rekomendasi">
+  <div class="no">03</div><h1>Evaluasi dan rekomendasi</h1><p>Apa kata literatur tentang strategi ini, dan langkah apa yang kami usulkan</p>
+</section>
+
+<!-- 27 LITERATUR -->
+<section class="slide" data-title="Tujuh pelajaran literatur">
+  <div class="kicker">3.1 Evaluasi berdasarkan literatur</div><h2 style="margin-bottom:8px">Tujuh pelajaran dan penerapannya</h2>
+  <div class="hint" style="margin-bottom:6px">Klik baris untuk melihat penerapannya</div>
+  <table><thead><tr><th>#</th><th>Sumber</th><th>Pelajaran</th></tr></thead><tbody id="lit">
+    <tr class="rowc" data-t="Retur ke A berulang → ubah jadwal, layanan, atau volume"><td>1</td><td>Mintzberg (1987)</td><td>Rencana diuji oleh pola yang benar-benar terjadi</td></tr>
+    <tr class="rowc" data-t="Data penerimaan susu dan penolakan bets menentukan batas volume kontrak"><td>2</td><td>Barney (1995)</td><td>Sumber daya perlu didukung organisasi</td></tr>
+    <tr class="rowc" data-t="Susu dijadwal dari riwayat; yogurt dan keju dari komitmen beli"><td>3</td><td>Lee (2002)</td><td>Rantai pasok diselaraskan dengan ketidakpastian</td></tr>
+    <tr class="rowc" data-t="Uji rute C–B–A bersama mitra; sepakati titik serah dan prosedur gagal"><td>4</td><td>Christopher &amp; Peck (2004)</td><td>Ketahanan lewat kolaborasi dan respons</td></tr>
+    <tr class="rowc" data-t="Rekam waktu dan suhu, termasuk saat pindah armada di B"><td>5</td><td>Aung &amp; Chang (2014)</td><td>Suhu menentukan mutu dan umur simpan</td></tr>
+    <tr class="rowc" data-t="Ukur kotoran diolah, lulus mutu, biaya per ton, bayaran mitra"><td>6</td><td>Seuring &amp; Müller (2008)</td><td>Ekonomi, lingkungan, dan sosial sekaligus</td></tr>
+    <tr class="rowc" data-t="Perbarui BCG dengan data aktual, uji terhadap kas dan kapasitas"><td>7</td><td>Reeves et al. (2014)</td><td>Portofolio harus terus disesuaikan</td></tr>
+  </tbody></table>
+  <div class="out" id="litOut" style="margin-top:12px"><div class="n" style="font-size:15px"><b>Penerapan:</b> pilih satu baris.</div></div>
+</section>
+
+<!-- 28 REKOMENDASI -->
+<section class="slide" data-title="Roadmap 2030–2032">
+  <div class="kicker">3.2 Rekomendasi</div><h2>Tahapan pelaksanaan setelah evaluasi semester I 2030</h2>
+  <div class="tabs" id="rek"><button class="on">Jul–Sep 2030</button><button>Okt–Des 2030</button><button>2031</button><button>2032+</button></div>
+  <div class="panel on"><div class="grid g2"><div class="card"><span class="pill p-keep">STABILKAN</span><ul style="margin-top:10px"><li>Pertahankan susu ekonomis</li><li>Pilih varian yogurt</li><li>Tangguhkan produksi rutin keju</li><li>Uji rute pengalihan via B</li></ul></div><div class="out"><span class="lbl" style="margin-top:0">Ukuran berhasil</span><div class="n" style="font-size:16px">Margin produk–rute positif; bets tertelusur; kas 13 minggu terjaga</div></div></div></div>
+  <div class="panel"><div class="grid g2"><div class="card"><span class="pill p-sel">PERKUAT</span><ul style="margin-top:10px"><li>Negosiasi ulang volume susu mentah</li><li>Perluas kontrak kompos</li><li>Evaluasi biaya yang dihindari dari keju</li></ul></div><div class="out"><span class="lbl" style="margin-top:0">Ukuran berhasil</span><div class="n" style="font-size:16px">Kontrak pasokan dan serapan tercapai; retur ≤3%; kirim tepat waktu dan lengkap ≥95%</div></div></div></div>
+  <div class="panel"><div class="grid g2"><div class="card"><span class="pill p-up">VALIDASI EKSPOR</span><ul style="margin-top:10px"><li>Per produk dan negara tujuan</li><li>Spesifikasi, umur simpan, registrasi</li><li>Margin sampai titik serah</li></ul></div><div class="out"><span class="lbl" style="margin-top:0">Ukuran berhasil</span><div class="n" style="font-size:16px">Calon pembeli ada; proses dan rute tervalidasi; kontrak domestik tetap terpenuhi</div></div></div></div>
+  <div class="panel"><div class="grid g2"><div class="card"><span class="pill p-hold">INVESTASI</span><ul style="margin-top:10px"><li>Pengembangan produk dan kapasitas</li><li>Berdasarkan hasil kontrak dan arus kas</li></ul></div><div class="out"><span class="lbl" style="margin-top:0">Ukuran berhasil</span><div class="n" style="font-size:16px">Layak menurut proyeksi kas dan uji sensitivitas harga bahan baku serta ongkos distribusi</div></div></div></div>
+  <div class="inti"><b>INTI</b>Ekspor 2031 hanya untuk produk yang lolos mutu, biaya, dan syarat pasar; bila belum layak, kapasitas tetap untuk kontrak domestik.</div>
+</section>
+
+<!-- 29 RISIKO -->
+<section class="slide" data-title="Risiko dan mitigasi">
+  <div class="kicker">3.2 Risiko dan mitigasi</div><h2 style="margin-bottom:8px">Lima risiko utama yang harus dijaga</h2>
+  <div class="hint" style="margin-bottom:6px">Klik risiko untuk melihat tanda awal dan mitigasi</div>
+  <div class="grid" style="grid-template-columns:1fr 1.3fr;gap:16px">
+    <div class="grid" style="gap:8px" id="rk">
+      <div class="card clickable" data-a="Penolakan bahan naik; kontrak tidak terpenuhi" data-m="Audit pemasok, kontrak volume bertahap, prosedur ganti pemasok, pemasok cadangan A" style="padding:10px 14px"><b>Pasokan susu tidak stabil atau mutu turun</b></div>
+      <div class="card clickable" data-a="Suhu menyimpang; retur karena terlambat" data-m="Rekam waktu dan suhu; tiga syarat pelepasan; tim mutu berwenang menahan bets" style="padding:10px 14px"><b>Mutu rusak di rute panjang via B</b></div>
+      <div class="card clickable" data-a="Proyeksi 13 minggu mendekati nol" data-m="Batas kredit, uang muka, percepat tagih, tunda pengeluaran tak terikat kontrak" style="padding:10px 14px"><b>Kas tertekan saat krisis</b></div>
+      <div class="card clickable" data-a="Data pesaing terbatas; tren gabungan menutupi wilayah" data-m="Rentang estimasi; validasi BCG per wilayah; uji sensitivitas" style="padding:10px 14px"><b>Keputusan portofolio salah karena data</b></div>
+      <div class="card clickable" data-a="Kapasitas mitra turun; produk gagal spesifikasi" data-m="Audit berkala, jadwal pemenuhan, bandingkan biaya dan mutu antarmitra" style="padding:10px 14px"><b>Ketergantungan pada satu mitra kompos</b></div>
+    </div>
+    <div>
+      <div class="out warn"><span class="lbl" style="margin-top:0">Tanda awal</span><div class="n" id="rkA" style="font-size:16px">–</div></div>
+      <div class="out" style="margin-top:10px"><span class="lbl" style="margin-top:0">Mitigasi dalam makalah</span><div class="n" id="rkM" style="font-size:16px">–</div></div>
+    </div>
+  </div>
+  <div class="inti"><b>INTI</b>Setiap risiko sudah punya indikator dan tindakan; yang tersisa adalah disiplin mengukur dan berani menahan saat batas terlewati.</div>
+</section>
+
+<!-- 30 KESIMPULAN -->
+<section class="slide cover" data-title="Kesimpulan">
+  <div class="kicker">Kesimpulan</div>
+  <h1 style="font-size:36px">Usaha susu dan kompos di Wilayah C layak, asalkan tumbuh dengan bukti, bukan dengan asumsi</h1>
+  <div class="grid g4" style="margin:26px 0">
+    <div class="card" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)"><h3 style="color:#fff">Susu pasteurisasi</h3><p style="color:#e0ece5">usaha inti, menjaga akses susu terjangkau</p></div>
+    <div class="card" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)"><h3 style="color:#fff">Yogurt</h3><p style="color:#e0ece5">dibatasi pada varian dan saluran yang memberi margin</p></div>
+    <div class="card" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)"><h3 style="color:#fff">Keju segar</h3><p style="color:#e0ece5">produksi reguler ditangguhkan, dengan syarat aktif kembali</p></div>
+    <div class="card" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)"><h3 style="color:#fff">Kompos ternak</h3><p style="color:#e0ece5">dikembangkan melalui kontrak serapan</p></div>
+  </div>
+  <p style="font-size:17px;line-height:1.6"><b>Syarat perluasan:</b> hasil penjualan dan pemenuhan berulang yang dapat diperiksa.<br><b>Urutan kapasitas:</b> pemenuhan pangan domestik dulu, uji kelayakan ekspor setelah operasi stabil.</p>
+</section>
+
+<!-- 31 TERIMA KASIH + REFERENSI -->
+<section class="slide" data-title="Terima kasih dan referensi">
+  <div class="kicker">Terima kasih · Sesi tanya jawab dan diskusi</div><h2 style="font-size:28px">Kelompok II · Program Magister Manajemen · Universitas Islam Jakarta</h2>
+  <p class="sub" style="margin-bottom:12px">Ali Karim Amrulloh · Qurota Aini · Bowo Sulystiantoro · Muh. Yasser Nasution · Nefsi Harlinda</p>
+  <div class="card"><h3>Daftar pustaka</h3>
+    <ul style="line-height:1.5;font-size:13px">
+      <li>Aung, M. M., &amp; Chang, Y. S. (2014). Temperature management for the quality assurance of a perishable food supply chain. <i>Food Control, 40</i>, 198–207.</li>
+      <li>Barney, J. B. (1995). Looking inside for competitive advantage. <i>Academy of Management Executive, 9</i>(4), 49–61.</li>
+      <li>Christopher, M., &amp; Peck, H. (2004). Building the resilient supply chain. <i>The International Journal of Logistics Management, 15</i>(2), 1–14.</li>
+      <li>Lee, H. L. (2002). Aligning supply chain strategies with product uncertainties. <i>California Management Review, 44</i>(3), 105–119.</li>
+      <li>Mintzberg, H. (1987). The strategy concept I: Five Ps for strategy. <i>California Management Review, 30</i>(1), 11–24.</li>
+      <li>Osterwalder, A., &amp; Pigneur, Y. (2010). <i>Business model generation.</i> John Wiley &amp; Sons.</li>
+      <li>Reeves, M., Moose, S., &amp; Venema, T. (2014). BCG classics revisited: The growth share matrix. <i>BCG Perspectives.</i></li>
+      <li>Seuring, S., &amp; Müller, M. (2008). From a literature review to a conceptual framework for sustainable supply chain management. <i>Journal of Cleaner Production, 16</i>(15), 1699–1710.</li>
+    </ul>
+  </div>
+</section>
+
+<canvas id="fx"></canvas><div id="glow"></div><div id="apb"></div>
+<div id="foot"><span class="wm">KELOMPOK II<i></i></span><div id="segs"></div><span id="sec"></span><span id="pg"></span><button class="fbtn" id="bAuto" title="Putar otomatis (P)">▶</button><button class="fbtn" id="bOv" title="Daftar (G)">▦</button><button class="fbtn" id="bPrev" title="Sebelumnya">‹</button><button class="fbtn" id="bNext" title="Lanjut">›</button><button class="fbtn" id="bFs" title="Layar penuh (F)">⛶</button></div>
+</div></div>
+
+<header id="top"><button class="tbtn" id="bX" title="Daftar slide">✕</button><div class="ttl"><b>Strategi Pengembangan Usaha Susu dan Kompos di Wilayah C</b><small>Folder · Tugas Kelompok · Manajemen Strategik · Kelompok II</small></div><div class="r"><button class="tbtn" id="tOv">Daftar slide</button><button class="tbtn" id="tFs">Layar penuh</button></div></header>
+<button class="arr" id="aPrev">‹</button><button class="arr" id="aNext">›</button>
+<div id="ov"><h3>Daftar slide</h3><div id="ovg"></div></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const dec=(n,d=2)=>n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const slides=$$('.slide'); let cur=0;
+
+/* scaling */
+function fit(){const w=innerWidth-200,h=innerHeight-64-36;const s=Math.min(w/1280,h/720);$('#stage').style.transform='scale('+s+')';
+  const sw=1280*s,l=(innerWidth-sw)/2;$('#aPrev').style.left=(l-62)+'px';$('#aNext').style.left=(l+sw+16)+'px'}
+addEventListener('resize',fit);fit();
+
+/* navigation */
+function go(n){
+  cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('active',i===cur));
+  $('#pg').textContent=String(cur+1).padStart(2,'0')+' / '+slides.length;
+  $$('#segs span').forEach((s,i)=>s.classList.toggle('on',i<=Math.floor(cur/slides.length*10)));
+  $('#sec').textContent=cur<3?'Pembuka':cur<7?'Pendahuluan':cur<18?'Analisis':cur<25?'Uji krisis 2030':cur<29?'Evaluasi':'Penutup';
+  history.replaceState(null,'','#'+(cur+1));
+  if(cur===20)drawBCG();
+  $$('#ovg button').forEach((b,i)=>b.classList.toggle('cur',i===cur));
+}
+for(let i=0;i<10;i++)$('#segs').appendChild(document.createElement('span'));
+$('#bNext').onclick=$('#aNext').onclick=()=>go(cur+1);$('#bPrev').onclick=$('#aPrev').onclick=()=>go(cur-1);
+$('#tOv').onclick=$('#bX').onclick=()=>$('#ov').classList.toggle('on');$('#tFs').onclick=()=>$('#bFs').click();
+$('#bOv').onclick=()=>$('#ov').classList.toggle('on');
+$('#bFs').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}};
+slides.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<b>'+(i+1)+'</b>'+s.dataset.title;b.onclick=()=>{$('#ov').classList.remove('on');go(i)};$('#ovg').appendChild(b)});
+addEventListener('keydown',e=>{
+  if(e.target.matches('input,select'))return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='g'||e.key==='G')$('#ov').classList.toggle('on');
+  else if(e.key==='f'||e.key==='F')$('#bFs').click();
+  else if(e.key==='Escape')$('#ov').classList.remove('on');
+});
+$$('[data-go]').forEach(el=>el.addEventListener('click',()=>go(+el.dataset.go-1)));
+
+/* generic tabs: .tabs followed by panels (.panel or .lp) */
+$$('.tabs').forEach(t=>{
+  if(!t.querySelector('button[data-p],button:not([data-c])'))return;
+  if(t.id==='peta')return;
+  const btns=$$('button',t);
+  let sib=[],n=t.nextElementSibling;
+  while(n){ if(n.classList.contains('panel')||n.classList.contains('lp'))sib.push(n); else if(sib.length&&!(n.tagName==='STYLE'))break; n=n.nextElementSibling; }
+  btns.forEach((b,i)=>b.onclick=()=>{btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');sib.forEach((p,j)=>p.classList.toggle('on',i===j))});
+});
+
+/* ringkasan */
+const rg=[
+ ['Susu pasteurisasi','Cash cow · pangsa relatif 1,25×','Kemasan ekonomis, rute yang menguntungkan, pesanan rutin untuk menjaga utilisasi fasilitas.'],
+ ['Yogurt','Question mark · tumbuh 8%','Produksi mengikuti pesanan atau komitmen ritel; hentikan kanal dengan margin negatif berulang.'],
+ ['Keju segar','Dog · pasar −6%, pangsa 0,40×','Penuhi atau negosiasikan kontrak berjalan; alihkan jam kerja dan kapasitas ke susu dan yogurt.'],
+ ['Kompos ternak','Star · tumbuh 12%, pangsa 1,30×','Perluas kontrak serapan di C dan B; pakai kapasitas mitra setelah mutu, volume, biaya teruji.']];
+$$('#ringkas .card').forEach(c=>c.onclick=()=>{const r=rg[+c.dataset.k];$('#ringkasDetail').innerHTML='<h3>'+r[0]+'</h3><p><b>'+r[1]+'</b></p><p>'+r[2]+'</p>'});
+
+/* peta */
+$$('#peta button').forEach(b=>b.onclick=()=>{$$('#peta button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#petaOut').innerHTML='<div class="v" style="font-size:24px">'+b.dataset.c+'</div>'});
+$('#petaOut').parentElement;
+
+/* rumusan */
+$$('#rumusan .card').forEach(c=>c.onclick=()=>{const ch=$('.chip',c);const open=ch.style.visibility==='visible';$$('#rumusan .chip').forEach(x=>x.style.visibility='hidden');if(!open){ch.textContent=c.dataset.t;ch.style.visibility='visible'}});
+
+/* kas */
+function kas(){const a=+$('#kHB').value,b=+$('#kHT').value;$('#kb1').textContent=a;$('#kb2').textContent=b;const g=b-a;
+  $('#kasOut').className='out '+(g>0?'bad':'');$('#kasOut').innerHTML='<div class="v">'+(g>0?g+' hari':'tanpa selang')+'</div><div class="n">'+(g>0?'Kas keluar '+g+' hari lebih dulu daripada kas masuk: perlu modal kerja, batas kredit, atau uang muka.':'Pelanggan membayar sebelum atau bersamaan dengan pembayaran peternak.')+'</div>'}
+$('#kHB').oninput=$('#kHT').oninput=kas;kas();
+
+/* vrio */
+$$('#vrio tr').forEach(r=>r.onclick=()=>{$$('#vrio tr').forEach(x=>x.style.outline='');r.style.outline='2px solid var(--green)';$('#vrioOut').innerHTML='<div class="n" style="font-size:15px"><b>Implikasi:</b> '+r.dataset.i+'</div>'});
+
+/* rantai nilai, gc, rs, kendali : generic detail */
+function detail(sel,out,pre){$$(sel+' .card').forEach(c=>c.onclick=()=>{$$(sel+' .card').forEach(x=>x.style.borderColor='');c.style.borderColor='var(--green)';$(out).innerHTML=(pre||'')+'<div class="n" style="font-size:15px">'+c.dataset.t+'</div>'})}
+detail('#rn','#rnOut','<span class="lbl" style="margin-top:0">Bukti yang dicatat</span>');
+detail('#gc','#gcOut','<span class="lbl" style="margin-top:0">Yang diukur</span>');
+detail('#rs','#rsOut');
+detail('#kendali','#kendaliOut','<span class="lbl" style="margin-top:0">Jika menyimpang</span>');
+
+/* roadmap */
+const road=[
+ ['Persiapan','Okt–Des 2026',['Survei harga dan pesanan awal di C','Audit pemasok dan pilih lokasi','Petakan izin; uji mutu percobaan'],'Pimpinan, operasi, mutu',null],
+ ['Peluncuran terbatas','Jan–Mar 2027',['Susu pasteurisasi setelah izin dan mutu siap','Uji kompos dengan calon pembeli'],'Operasi, mutu, pemasaran','Tinjau penerimaan susu dan pesanan ulang'],
+ ['Uji produk olahan','Apr–Jun 2027',['Uji jual yogurt dan keju berbasis pesanan','Catat margin, retur, umur simpan per produk'],'Pemasaran, mutu, keuangan','Apakah produk uji menambah kontribusi?'],
+ ['Siap ekspansi','Jul–Sep 2027',['Evaluasi pemasok dan ritel C','Uji kirim ke calon mitra A dan B'],'Pimpinan dan logistik','Putuskan ekspansi komersial']];
+$$('#road .card').forEach(c=>c.onclick=()=>{$$('#road .card').forEach(x=>x.style.borderColor='');c.style.borderColor='var(--green)';const r=road[+c.dataset.k];
+  $('#roadOut').innerHTML='<h3>'+r[0]+' · '+r[1]+'</h3><ul>'+r[2].map(x=>'<li>'+x+'</li>').join('')+'</ul><p style="margin-top:8px"><b>Penanggung jawab:</b> '+r[3]+'</p>'+(r[4]?'<p style="margin-top:6px"><span class="chip">TITIK KEPUTUSAN</span> '+r[4]+'</p>':'')});
+
+/* indikator */
+function ind(){const N=+$('#iNr').value;let L=+$('#iLr').value,T=+$('#iTr').value,B=+$('#iBr').value;
+  B=Math.min(B,L,T);const fail=Math.min(N,L+T-B);const ok=N-fail;const pct=ok/N*100;
+  $('#iN').textContent=N;$('#iL').textContent=L;$('#iT').textContent=T;$('#iB').textContent=B;
+  const good=pct>=95;$('#iOut').className='out '+(good?'':'bad');
+  $('#iOut').innerHTML='<div class="v">'+dec(pct,1)+'%</div><div class="n">'+ok+' dari '+N+' tepat waktu dan lengkap ('+fail+' gagal). '+(good?'Memenuhi batas ≥95%.':'Di bawah batas 95%: perbaiki jadwal, kapasitas armada, atau gabung rute.')+'</div>'}
+['iNr','iLr','iTr','iBr'].forEach(i=>$('#'+i).oninput=ind);ind();
+
+/* muatan */
+function mu(){const B=+$('#mBr').value,C=+$('#mCr').value,L=+$('#mLr').value;
+  $('#mB').textContent=B.toLocaleString('id-ID');$('#mC').textContent=C.toLocaleString('id-ID');$('#mL').textContent=L;
+  const min=B/C,per=B/L,ok=L>=min;
+  $('#mOut').className='out '+(ok?'':'bad');
+  $('#mOut').innerHTML='<div class="n">Minimum muatan: '+rp(B)+' ÷ '+rp(C)+' = <b>'+Math.ceil(min)+' liter</b></div><div class="v" style="margin-top:6px">'+rp(per)+'/liter</div><div class="n">'+(ok?'Pesanan '+L+' liter menutup biaya perjalanan.':'Pesanan '+L+' liter: biaya angkut '+dec((per/C-1)*100,0)+'% di atas batas. Gabungkan pesanan, ubah jadwal, atau negosiasikan pesanan minimum.')+'</div>'}
+['mBr','mCr','mLr'].forEach(i=>$('#'+i).oninput=mu);mu();
+
+/* BCG */
+const P0=[{n:'Susu',full:'Susu pasteurisasi',m:'1.000 → 970',t:'250 : 200',g:-3,s:1.25,v:250,c:'#2fa06a'},
+ {n:'Yogurt',full:'Yogurt',m:'500 → 540',t:'65 : 100',g:8,s:.65,v:65,c:'#3f7fe0'},
+ {n:'Keju',full:'Keju segar',m:'200 → 188',t:'18 : 45',g:-6,s:.40,v:18,c:'#d24b4b'},
+ {n:'Kompos',full:'Kompos ternak',m:'2.000 → 2.240',t:'260 : 200',g:12,s:1.30,v:260,c:'#c98a2e'}];
+let P=JSON.parse(JSON.stringify(P0));
+const cat=p=>p.s>=1?(p.g>=5?['STAR','Tingkatkan bertahap']:['CASH COW','Pertahankan sebagai inti']):(p.g>=5?['QUESTION MARK','Pertahankan selektif']:['DOG','Tangguhkan produksi reguler']);
+function bx(s){return 40+(2.0-Math.max(.2,Math.min(2,s)))/1.8*520}
+function by(g){return 360-(Math.max(-15,Math.min(25,g))+15)/40*330}
+function drawBCG(){
+  const sv=$('#bcg');const xT=bx(1),yT=by(5);
+  let h=`<rect x="40" y="30" width="${xT-40}" height="${yT-30}" fill="#12301f"/><rect x="${xT}" y="30" width="${560-xT}" height="${yT-30}" fill="#12284a"/>
+  <rect x="40" y="${yT}" width="${xT-40}" height="${360-yT}" fill="#3a2f17"/><rect x="${xT}" y="${yT}" width="${560-xT}" height="${360-yT}" fill="#3a1a20"/>
+  <text x="50" y="50" font-size="12" font-weight="700" fill="#6fe0a8">STAR</text><text x="${xT+10}" y="50" font-size="12" font-weight="700" fill="#7db0ff">QUESTION MARK</text>
+  <text x="50" y="352" font-size="12" font-weight="700" fill="#e8b86a">CASH COW</text><text x="${xT+10}" y="352" font-size="12" font-weight="700" fill="#ff8f8f">DOG</text>
+  <text x="300" y="386" font-size="11" fill="#8393ad" text-anchor="middle">← pangsa relatif tinggi · ambang 1,00× · rendah →</text>
+  <text x="14" y="200" font-size="11" fill="#8393ad" text-anchor="middle" transform="rotate(-90 14 200)">pertumbuhan · ambang 5%</text>`;
+  if(!sv.dataset.built){
+    sv.innerHTML=h+P.map((p,i)=>`<g class="bub" data-i="${i}"><g class="bob" style="animation-delay:${i*-1.1}s"><circle r="${10+Math.sqrt(p.v)*1.9}" fill="${p.c}" fill-opacity=".88" stroke="#0b1424" stroke-width="2"/><text y="4" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" pointer-events="none">${p.n}</text></g></g>`).join('');
+    sv.dataset.built=1;
+    $$('.bub',sv).forEach(g=>g.onclick=()=>{$('#bSel').value=g.dataset.i;syncB()});
+  }
+  $$('.bub',sv).forEach((g,i)=>{const p=P[i];g.style.transform=`translate(${bx(p.s)}px,${by(p.g)}px)`;g.classList.toggle('sel',i==$('#bSel').value)});
+  $('#bTab').innerHTML=P.map(p=>`<tr><td>${p.full}</td><td>${p.m}</td><td>${p.t}</td><td>${p.g}%</td><td>${dec(p.s)}×</td></tr>`).join('');
+  const p=P[+$('#bSel').value],c=cat(p);
+  $('#bOut').innerHTML=`<div class="v" style="font-size:22px">${p.full}: ${c[0]}</div><div class="n">Keputusan: <b>${c[1]}</b> (pangsa ${dec(p.s)}×, tumbuh ${p.g}%)</div>`;
+}
+function syncB(){const p=P[+$('#bSel').value];$('#bG').value=p.g;$('#bS').value=Math.round(p.s*100);lblB();drawBCG()}
+function lblB(){$('#bGv').textContent=$('#bG').value+'%';$('#bSv').textContent=dec($('#bS').value/100)+'×'}
+$('#bSel').onchange=syncB;
+$('#bG').oninput=()=>{P[+$('#bSel').value].g=+$('#bG').value;lblB();drawBCG()};
+$('#bS').oninput=()=>{P[+$('#bSel').value].s=$('#bS').value/100;lblB();drawBCG()};
+$('#bReset').onclick=()=>{P=JSON.parse(JSON.stringify(P0));syncB()};
+syncB();
+
+/* rute C-A */
+function rt(){const v=+$('#rVr').value,t=+$('#rTr').value,d=+$('#rDr').value;
+  $('#rV').textContent=v+'%';$('#rT').textContent=t+'%';$('#rD').textContent=dec(d,1)+'%';
+  const price0=15000,var0=11000,ang0=2000;
+  const price=price0*(1-d/100),vr=var0*(1+v/100),ang=ang0+t/100*0.6*ang0;
+  const m0=price0-var0-ang0,m=price-vr-ang;
+  const row=(a,b,c)=>`<tr><td>${a}</td><td>${b.toLocaleString('id-ID')}</td><td>${Math.round(c).toLocaleString('id-ID')}</td></tr>`;
+  $('#rTab').innerHTML=row('Harga jual bersih',price0,price)+row('Biaya variabel produksi',var0,vr)+row('Ongkos angkut',ang0,ang)+`<tr><td><b>Margin kontribusi</b></td><td><b>${m0.toLocaleString('id-ID')}</b></td><td><b>${Math.round(m).toLocaleString('id-ID')}</b></td></tr>`;
+  $('#rOut').className='out '+(m<0?'bad':m<1000?'warn':'');
+  $('#rOut').innerHTML=`<div class="v">${m<0?'−':''}${rp(Math.abs(m))}/liter</div><div class="n">${m<0?'Setiap liter ke A merugi.':m<1000?'Margin positif tetapi tipis.':'Margin sehat.'}</div>`;
+  const be=vr+ang;$('#rBE').textContent=rp(be);
+  const room=(price0-be)/price0*100;$('#rRoom').textContent=room>0?dec(room,1)+'%':'tidak ada';
+  const need=1000-(price0-vr-ang);$('#rSave').textContent=need>0?rp(need):'sudah tercapai';
+}
+['rVr','rTr','rDr'].forEach(i=>$('#'+i).oninput=rt);rt();
+
+/* aturan rute */
+function rc(){const n=$$('.rc').filter(x=>x.checked).length;const o=$('#rcOut');
+  o.className='out '+(n===3?'':'bad');o.innerHTML=n===3?'<div class="v" style="font-size:22px">DILEPAS</div><div class="n">Ketiga syarat terpenuhi: produk boleh dikirim ke A melalui B.</div>':'<div class="v" style="font-size:22px">DITAHAN</div><div class="n">'+(3-n)+' syarat belum terpenuhi: tahan pemesanan baru untuk rute ini, arahkan pasokan ke C dan B.</div>'}
+$$('.rc').forEach(x=>x.onchange=rc);rc();
+
+/* keju */
+function cj(){const b=+$('#cBr').value,m=+$('#cMr').value;$('#cB').textContent=b;$('#cM').textContent=m;
+  $('#cOut').innerHTML=`<div class="n">Biaya Rp${b} juta ÷ manfaat Rp${m} juta per bulan</div><div class="v">${dec(b/m,1)} bulan</div><div class="n">untuk kembali modal.</div>`}
+$('#cBr').oninput=$('#cMr').oninput=cj;cj();
+
+/* literatur */
+$$('#lit tr').forEach(r=>r.onclick=()=>{$$('#lit tr').forEach(x=>x.style.outline='');r.style.outline='2px solid var(--green)';$('#litOut').innerHTML='<div class="n" style="font-size:15px"><b>Penerapan:</b> '+r.dataset.t+'</div>'});
+
+/* risiko */
+$$('#rk .card').forEach(c=>c.onclick=()=>{$$('#rk .card').forEach(x=>x.style.borderColor='');c.style.borderColor='var(--green)';$('#rkA').textContent=c.dataset.a;$('#rkM').textContent=c.dataset.m});
+
+/* start */
+const h=parseInt(location.hash.slice(1));go(isNaN(h)?0:h-1);
+
+/* ===== gerak aktif ===== */
+const _go=go;
+go=function(n){_go(n);enter()};
+function enter(){
+  const s=slides[cur];
+  const els=$$('.kicker,h2,.wm,.lead,.pills>span,.stats>div,.names,.chips>span,.hint,.card,.tabs,.out,table,.inti,.no,h1,.avatar,#bmc>div,#orbit',s).filter(e=>!e.closest('.panel:not(.on)'));
+  els.forEach((e,i)=>{e.style.animation='none';void e.offsetWidth;e.style.animation=`rise .65s cubic-bezier(.2,.8,.2,1) ${Math.min(i,24)*55}ms backwards`+((e.matches('h1,.no'))?', sheen 6s linear infinite':'');});
+  $$('.big:not([id]),.stats b',s).forEach(countUp);
+  $$('#segs span').forEach((x,i)=>x.classList.toggle('cur',i===Math.floor(cur/slides.length*10)));
+  if(auto)apRestart();
+}
+function countUp(el){
+  if(!el.dataset.o)el.dataset.o=el.textContent;
+  const o=el.dataset.o,m=o.match(/(\d[\d.]*)(,\d+)?/);if(!m)return;
+  const dc=m[2]?m[2].length-1:0;
+  const target=parseFloat(m[1].replace(/\./g,'')+(m[2]?'.'+m[2].slice(1):''));
+  if(!dc&&target>=1900&&target<=2100){el.textContent=o;return}
+  const t0=performance.now(),D=1000;
+  (function f(now){const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3),v=target*e;
+    const txt=dc?v.toFixed(dc).replace('.',','):Math.round(v).toLocaleString('id-ID');
+    el.textContent=o.replace(m[0],txt);if(k<1)requestAnimationFrame(f);else el.textContent=o})(t0);
+}
+/* spotlight + tilt */
+$('#stage').addEventListener('mousemove',e=>{
+  const st=$('#stage').getBoundingClientRect(),sc=st.width/1280;
+  const g=$('#glow');g.style.left=((e.clientX-st.left)/sc)+'px';g.style.top=((e.clientY-st.top)/sc)+'px';
+  const c=e.target.closest('.card');
+  if(c){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');
+    if(c.classList.contains('clickable'))c.style.transform=`perspective(700px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg) translateY(-3px)`;}
+  const o=$('#orbit');if(o&&slides[cur].contains(o)){const px=(e.clientX-st.left)/st.width-.5,py=(e.clientY-st.top)/st.height-.5;o.style.transform=`translate(${px*-30}px,${py*-30}px)`}
+});
+$('#stage').addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('.card.clickable');if(c)c.style.transform=''});
+$('#stage').addEventListener('click',e=>{const c=e.target.closest('.clickable');if(c){c.style.transform='';}});
+/* partikel */
+(function(){
+  const cv=$('#fx'),cx=cv.getContext('2d');let W=1280,H=720;cv.width=W;cv.height=H;
+  const N=46,P2=[...Array(N)].map(()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.6,g:Math.random()<.2}));
+  let mx=-999,my=-999;
+  $('#stage').addEventListener('mousemove',e=>{const st=$('#stage').getBoundingClientRect(),sc=st.width/1280;mx=(e.clientX-st.left)/sc;my=(e.clientY-st.top)/sc});
+  $('#stage').addEventListener('mouseleave',()=>{mx=my=-999});
+  (function loop(){
+    cx.clearRect(0,0,W,H);
+    P2.forEach(p=>{
+      const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);
+      if(d<110){p.vx+=dx/d*.04;p.vy+=dy/d*.04}
+      p.vx*=.995;p.vy*=.995;p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      cx.fillStyle=p.g?'rgba(232,184,106,.55)':'rgba(125,176,255,.45)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
+    });
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P2[i],b=P2[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<110){cx.strokeStyle=`rgba(110,160,255,${(1-d/110)*.16})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+    requestAnimationFrame(loop);
+  })();
+})();
+/* progres bisa diklik */
+$$('#segs span').forEach((s,i)=>s.onclick=()=>go(Math.round(i*slides.length/10)));
+/* putar otomatis */
+let auto=false,apT=null,apS=0;const AP=9000;
+function apRestart(){cancelAnimationFrame(apT);apS=performance.now();(function f(n){const k=Math.min(1,(n-apS)/AP);$('#apb').style.width=(k*100)+'%';
+  if(k>=1){if(cur<slides.length-1)go(cur+1);else toggleAuto();return}apT=requestAnimationFrame(f)})(apS)}
+function toggleAuto(){auto=!auto;$('#bAuto').classList.toggle('on',auto);$('#bAuto').textContent=auto?'❚❚':'▶';if(auto)apRestart();else{cancelAnimationFrame(apT);$('#apb').style.width='0'}}
+$('#bAuto').onclick=toggleAuto;
+addEventListener('keydown',e=>{if(!e.target.matches('input,select')&&(e.key==='p'||e.key==='P'))toggleAuto()});
+/* meter di kalkulator */
+function addMeter(outSel,fn,marker){
+  const o=$(outSel),m=document.createElement('div');m.className='meter';m.innerHTML='<i></i>'+(marker!=null?'<u style="left:'+marker+'%"></u>':'');
+  o.parentNode.insertBefore(m,o.nextSibling);
+  const upd=()=>{const r=fn();const i=m.firstChild;i.style.width=Math.max(2,Math.min(100,r.p))+'%';i.className=r.c||''};
+  return upd;
+}
+const mu1=addMeter('#rOut',()=>{const v=+$('#rVr').value,t=+$('#rTr').value,d=+$('#rDr').value;const m=15000*(1-d/100)-11000*(1+v/100)-2000-t/100*1200;return{p:(m+1000)/3000*100,c:m<0?'bad':m<1000?'':'ok'}},33.3);
+['rVr','rTr','rDr'].forEach(i=>$('#'+i).addEventListener('input',mu1));mu1();
+const mu2=addMeter('#mOut',()=>{const B=+$('#mBr').value,C=+$('#mCr').value,L=+$('#mLr').value;const min=B/C;return{p:L/min*100,c:L>=min?'ok':'bad'}},100);
+['mBr','mCr','mLr'].forEach(i=>$('#'+i).addEventListener('input',mu2));mu2();
+const mu3=addMeter('#iOut',()=>{const N=+$('#iNr').value;let L=+$('#iLr').value,T=+$('#iTr').value,B=Math.min(+$('#iBr').value,L,T);const p=(N-Math.min(N,L+T-B))/N*100;return{p,c:p>=95?'ok':'bad'}},95);
+['iNr','iLr','iTr','iBr'].forEach(i=>$('#'+i).addEventListener('input',mu3));mu3();
+const mu4=addMeter('#kasOut',()=>{const g=+$('#kHT').value-+$('#kHB').value;return{p:Math.max(0,g)/90*100,c:g>0?'bad':'ok'}});
+['kHB','kHT'].forEach(i=>$('#'+i).addEventListener('input',mu4));mu4();
+const mu5=addMeter('#cOut',()=>{const b=+$('#cBr').value,m=+$('#cMr').value;return{p:100-Math.min(100,b/m/12*100),c:'ok'}});
+['cBr','cMr'].forEach(i=>$('#'+i).addEventListener('input',mu5));mu5();
+fit();enter();
+
+/* ===== latar hidup: gelombang, gelembung susu, daun ===== */
+(function(){
+  const cv=$('#wv'),c=cv.getContext('2d'),W=1280,H=720;cv.width=W;cv.height=H;
+  const items=[...Array(26)].map((_,i)=>mk(true,i));
+  function mk(init,i){const leaf=Math.random()<.38;return{leaf,x:Math.random()*W,y:init?Math.random()*H:H+30,r:leaf?7+Math.random()*7:4+Math.random()*14,v:.25+Math.random()*.55,ph:Math.random()*6.28,sw:14+Math.random()*30,rot:Math.random()*6.28}}
+  let tt=0,mxw=0;
+  $('#stage').addEventListener('mousemove',e=>{const s=$('#stage').getBoundingClientRect();mxw=(e.clientX-s.left)/s.width-.5});
+  (function loop(){
+    tt+=.012;c.clearRect(0,0,W,H);
+    // gelombang
+    [[.0045,38,0,'rgba(47,111,224,.16)',.9],[.007,28,1.8,'rgba(111,224,168,.10)',1.3],[.0035,46,3.4,'rgba(232,184,106,.09)',.6]].forEach(([f,a,ph,col,sp],k)=>{
+      c.beginPath();c.moveTo(0,H);
+      for(let x=0;x<=W;x+=16){c.lineTo(x,H-70-k*22+Math.sin(x*f+tt*sp+ph+mxw*2)*a+Math.sin(x*f*2.3-tt*sp)*a*.3)}
+      c.lineTo(W,H);c.closePath();c.fillStyle=col;c.fill();
+    });
+    // gelembung susu dan daun naik
+    items.forEach((p,i)=>{
+      p.y-=p.v;p.rot+=.01;const x=p.x+Math.sin(tt*1.2+p.ph)*p.sw+mxw*40;
+      if(p.y<-40){Object.assign(p,mk(false,i))}
+      const fade=Math.min(1,(H-p.y)/120,(p.y+40)/160);
+      c.save();c.translate(x,p.y);c.globalAlpha=Math.max(0,fade)*.55;
+      if(p.leaf){c.rotate(p.rot);c.fillStyle='rgba(111,224,168,.28)';c.strokeStyle='rgba(111,224,168,.5)';
+        c.beginPath();c.moveTo(0,-p.r*1.4);c.quadraticCurveTo(p.r,0,0,p.r*1.4);c.quadraticCurveTo(-p.r,0,0,-p.r*1.4);c.fill();c.stroke();
+        c.beginPath();c.moveTo(0,-p.r*1.4);c.lineTo(0,p.r*1.4);c.stroke()}
+      else{const g=c.createRadialGradient(-p.r*.3,-p.r*.3,1,0,0,p.r);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(180,210,255,.06)');
+        c.fillStyle=g;c.strokeStyle='rgba(200,225,255,.35)';c.beginPath();c.arc(0,0,p.r,0,6.3);c.fill();c.stroke()}
+      c.restore();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+const SEC_COL=[['#2f6fe0','#e8b86a','#2fa6a0'],['#2f6fe0','#2fa6a0','#7db0ff'],['#4a6fe8','#9a6fe0','#2f9fe0'],['#d24b4b','#e8883a','#8a2f6a'],['#2fa06a','#e8b86a','#2fa6a0'],['#e8b86a','#2f6fe0','#d46fa0']];
+const _enter=enter;
+enter=function(){_enter();const k=cur<3?0:cur<7?1:cur<18?2:cur<25?3:cur<29?4:5;const b=$('#bg'),c=SEC_COL[k];b.style.setProperty('--c1',c[0]);b.style.setProperty('--c2',c[1]);b.style.setProperty('--c3',c[2])};
+enter();
+
+</script>
+</body>
+</html>
