@@ -158,6 +158,103 @@ input[type=range]{height:6px}
 @keyframes gm{to{transform:translate(60px,60px)}}
 #bg canvas{position:absolute;inset:0;width:100%;height:100%}
 #bg .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(3,6,12,.55) 100%)}
+
+/* ===== variasi visual per slide ===== */
+.slide{color:var(--ink);--mc:color-mix(in srgb,var(--green) 34%,transparent);--ma:color-mix(in srgb,var(--accent) 24%,transparent)}
+.slide[data-pal="blue"]{--green:#2f6fe0;--green2:#102a4d;--accent:#e8b86a}
+.slide[data-pal="emerald"]{--green:#1f9d6b;--green2:#0f2e24;--accent:#8ff0c0}
+.slide[data-pal="amber"]{--green:#d9822b;--green2:#3a2a12;--accent:#ffd070}
+.slide[data-pal="violet"]{--green:#7a5be0;--green2:#221a45;--accent:#cdb6ff}
+.slide[data-pal="teal"]{--green:#13a39c;--green2:#0d2f33;--accent:#6ff3e6}
+.slide[data-pal="rose"]{--green:#e04a8a;--green2:#3a1630;--accent:#ff9cc6}
+.slide[data-pal="crimson"]{--green:#d24b4b;--green2:#3a1519;--accent:#ffa08a}
+.slide[data-pal="ice"]{--green:#3f8fd8;--green2:#112a40;--accent:#bfe6ff}
+.slide[data-pal="sunset"]{--green:#f07a45;--green2:#3a2013;--accent:#ffc08a}
+.slide[data-pal="lime"]{--green:#6aaa2f;--green2:#1f2e10;--accent:#d3f56a}
+.slide[data-pal="gold"]{--green:#c99a2e;--green2:#33280f;--accent:#ffd980}
+.slide[data-pal="lgreen"]{--green:#2f7d4f;--green2:#dcefe2;--accent:#2f7d4f}
+.slide[data-pal="lblue"]{--green:#2c5fb0;--green2:#dbe7f6;--accent:#1f5fb0}
+.slide[data-pal="lviolet"]{--green:#6a45d0;--green2:#e6dffa;--accent:#6a3fd0}
+.slide[data-pal="lamber"]{--green:#c47a1a;--green2:#f7e6c4;--accent:#b0661a}
+.slide[data-pal="lpaper"]{--green:#35507a;--green2:#e4e9f2;--accent:#9a5a1c}
+th{background:color-mix(in srgb,var(--green) 62%,#000)}
+.out{background:color-mix(in srgb,var(--green) 20%,#0a1220);border-color:color-mix(in srgb,var(--green) 40%,transparent)}
+.out.warn{background:var(--accent2)}.out.bad{background:var(--red2)}
+.card{background:linear-gradient(180deg,color-mix(in srgb,var(--green) 14%,#101d33),#0d1829)}
+.tabs button.on{box-shadow:0 0 18px color-mix(in srgb,var(--green) 60%,transparent)}
+.avatar{background:var(--green)}
+/* watermark nomor */
+.slide::after{content:attr(data-wm);position:absolute;bottom:34px;font:800 230px/1 var(--sans);letter-spacing:-.05em;color:rgba(255,255,255,.035);pointer-events:none;z-index:-1}
+.slide[data-wp="r"]::after{right:36px}.slide[data-wp="l"]::after{left:36px}
+/* motif latar */
+.slide::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+@keyframes bgmove{to{background-position:104px 104px}}
+@keyframes bgmoveL{to{background-position:-120px 0}}
+@keyframes spinr{to{transform:rotate(360deg)}}
+@keyframes eqp{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+.slide[data-m=dots]::before{background-image:radial-gradient(var(--mc) 1.6px,transparent 2.2px);background-size:26px 26px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 75%);mask-image:linear-gradient(100deg,#000,transparent 75%);animation:bgmove 30s linear infinite}
+.slide[data-m=stripes]::before{background:repeating-linear-gradient(135deg,var(--mc) 0 2px,transparent 2px 24px);-webkit-mask-image:linear-gradient(200deg,#000,transparent 65%);mask-image:linear-gradient(200deg,#000,transparent 65%);animation:bgmove 40s linear infinite}
+.slide[data-m=rings]::before{background:repeating-radial-gradient(circle at 92% 6%,var(--mc) 0 2px,transparent 2px 40px)}
+.slide[data-m=scan]::before{background:radial-gradient(520px 320px at 8% 0,var(--mc),transparent),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px)}
+.slide[data-m=topo]::before{background:repeating-radial-gradient(ellipse 60% 40% at 18% 92%,var(--mc) 0 1.5px,transparent 1.5px 46px),repeating-radial-gradient(ellipse 50% 70% at 86% 12%,var(--ma) 0 1.5px,transparent 1.5px 52px)}
+.slide[data-m=radar]::before{inset:auto;width:980px;height:980px;right:-330px;top:-300px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 290deg,color-mix(in srgb,var(--green) 45%,transparent) 360deg),repeating-radial-gradient(circle,rgba(255,255,255,.07) 0 1px,transparent 1px 64px);animation:spinr 9s linear infinite}
+.slide[data-m=blueprint]::before{background:linear-gradient(var(--mc) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,var(--mc) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(color-mix(in srgb,var(--green) 14%,transparent) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,color-mix(in srgb,var(--green) 14%,transparent) 1px,transparent 1px) 0 0/24px 24px}
+.slide[data-m=tri]::before{background:linear-gradient(60deg,var(--mc) 25%,transparent 25.5%),linear-gradient(-60deg,var(--mc) 25%,transparent 25.5%);background-size:70px 121px;-webkit-mask-image:linear-gradient(120deg,transparent 30%,#000);mask-image:linear-gradient(120deg,transparent 30%,#000);opacity:.6;animation:bgmoveL 50s linear infinite}
+.slide[data-m=circuit]::before{background:radial-gradient(var(--ma) 3px,transparent 4px) 0 0/80px 80px,linear-gradient(var(--mc) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,var(--mc) 1px,transparent 1px) 0 0/80px 80px;-webkit-mask-image:radial-gradient(ellipse at 85% 20%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 85% 20%,#000,transparent 70%)}
+.slide[data-m=wave]::before{background:repeating-linear-gradient(100deg,var(--mc) 0 1px,transparent 1px 15px);-webkit-mask-image:radial-gradient(ellipse at 100% 0,#000,transparent 70%);mask-image:radial-gradient(ellipse at 100% 0,#000,transparent 70%);animation:bgmoveL 25s linear infinite}
+.slide[data-m=vstripe]::before{background:repeating-linear-gradient(90deg,var(--mc) 0 3px,transparent 3px 30px);-webkit-mask-image:linear-gradient(0deg,#000,transparent 70%);mask-image:linear-gradient(0deg,#000,transparent 70%)}
+.slide[data-m=eq]::before{inset:auto 0 0 0;height:300px;background:repeating-linear-gradient(90deg,var(--mc) 0 12px,transparent 12px 26px);-webkit-mask-image:linear-gradient(0deg,#000,transparent);mask-image:linear-gradient(0deg,#000,transparent);transform-origin:bottom;animation:eqp 2.2s ease-in-out infinite alternate}
+.slide[data-m=hazard]::before{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--accent) 22%,transparent) 0 18px,transparent 18px 36px);-webkit-mask:linear-gradient(#000 0 16px,transparent 16px calc(100% - 16px),#000 calc(100% - 16px));mask:linear-gradient(#000 0 16px,transparent 16px calc(100% - 16px),#000 calc(100% - 16px));animation:bgmove 20s linear infinite}
+.slide[data-m=checker]::before{background:conic-gradient(var(--mc) 25%,transparent 0 50%,var(--mc) 0 75%,transparent 0) 0 0/64px 64px;-webkit-mask-image:linear-gradient(160deg,#000,transparent 55%);mask-image:linear-gradient(160deg,#000,transparent 55%);opacity:.5}
+.slide[data-m=lattice]::before{background:repeating-linear-gradient(45deg,var(--mc) 0 1px,transparent 1px 34px),repeating-linear-gradient(-45deg,var(--mc) 0 1px,transparent 1px 34px);-webkit-mask-image:linear-gradient(270deg,#000,transparent 70%);mask-image:linear-gradient(270deg,#000,transparent 70%);animation:bgmove 60s linear infinite}
+.slide[data-m=corner]::before{background:radial-gradient(circle at 0 0,transparent 0 150px,var(--mc) 151px 153px,transparent 154px 210px,var(--ma) 211px 213px,transparent 214px),radial-gradient(circle at 100% 100%,transparent 0 190px,var(--mc) 191px 193px,transparent 194px 260px,var(--ma) 261px 263px,transparent 264px)}
+.slide[data-m=sun]::before{background:repeating-conic-gradient(from 0deg at 84% 38%,var(--ma) 0 4deg,transparent 4deg 12deg);-webkit-mask-image:radial-gradient(circle at 84% 38%,#000,transparent 65%);mask-image:radial-gradient(circle at 84% 38%,#000,transparent 65%)}
+.slide[data-m=bigdots]::before{background:radial-gradient(var(--mc) 7px,transparent 8px) 0 0/58px 58px;-webkit-mask-image:linear-gradient(240deg,#000,transparent 60%);mask-image:linear-gradient(240deg,#000,transparent 60%);animation:bgmove 45s linear infinite}
+.slide[data-m=ruled]::before{background:linear-gradient(90deg,transparent 52px,rgba(210,75,75,.4) 52px 54px,transparent 54px),repeating-linear-gradient(0deg,transparent 0 31px,rgba(60,90,150,.24) 31px 32px)}
+.slide[data-light]::before{opacity:.55}.slide[data-m=ruled]::before{opacity:1!important}
+.slide[data-light] .meter{background:#ddd5c0}.slide[data-m=sun]::before{opacity:.7}
+/* gaya kartu */
+.slide[data-cs=glass] .card{background:rgba(255,255,255,.055);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16)}
+.slide[data-cs=outline] .card{background:transparent;border:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent)}
+.slide[data-cs=neon] .card{background:#080f1d;border:1px solid var(--accent);box-shadow:0 0 20px color-mix(in srgb,var(--accent) 30%,transparent),inset 0 0 22px color-mix(in srgb,var(--accent) 10%,transparent)}
+.slide[data-cs=brutal] .card{background:#0c1424;border:2px solid var(--accent);border-radius:4px;box-shadow:6px 6px 0 color-mix(in srgb,var(--accent) 65%,#000)}
+.slide[data-cs=grad] .card{background:linear-gradient(135deg,color-mix(in srgb,var(--green) 50%,#0b1424),#0b1424 85%);border-color:color-mix(in srgb,var(--green) 55%,transparent)}
+.slide[data-cs=paper] .card{background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px rgba(70,55,25,.12)}
+/* gaya judul */
+.slide[data-hs=left] h2{border-left:6px solid var(--accent);padding-left:16px}
+.slide[data-hs=under] h2::after{content:"";display:block;width:96px;height:5px;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,var(--accent),transparent)}
+.slide[data-hs=box] .kicker{align-self:flex-start;background:var(--accent);color:#10151f;padding:5px 12px;border-radius:6px}
+.slide[data-hs=box] .kicker::after{display:none}
+.slide[data-hs=huge] h2{text-transform:uppercase;font-size:34px;letter-spacing:-.01em;background:linear-gradient(90deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide[data-hs=center] .kicker,.slide[data-hs=center] h2{text-align:center}
+.slide[data-hs=center] h2{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700}
+/* slide terang */
+.slide[data-light]{--ink:#1b2430;--ink2:#3c4859;--muted:#6b7686;--card:#fff;--line:#d9d0bb;--accent2:#f9ecd0;--red2:#f8dcdc;background:linear-gradient(180deg,#f7f1e3,#ece4cf)}
+.slide[data-light] h2,.slide[data-light] .card h3,.slide[data-light] .out .v{color:#1b2430}
+.slide[data-light][data-hs=huge] h2{background:linear-gradient(90deg,#1b2430,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide[data-light]::after{color:rgba(40,30,10,.05)}
+.slide[data-light] .out{background:color-mix(in srgb,var(--green) 11%,#fff);border-color:color-mix(in srgb,var(--green) 30%,#fff)}
+.slide[data-light] .out.warn{background:#f9ecd0}.slide[data-light] .out.bad{background:#f8dcdc}
+.slide[data-light] .inti{background:rgba(0,0,0,.045);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:#1b2430}
+.slide[data-light] .tabs button{color:#1b2430}.slide[data-light] .tabs button.on{color:#fff}
+.slide[data-light] .card::before{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--green) 12%,transparent),transparent 60%)}
+.slide[data-light] .pill{filter:saturate(.9)}
+.slide[data-light] .p-keep{background:#d8f0e2;color:#1d6b43}.slide[data-light] .p-sel{background:#dbe8f8;color:#1f4f8f}.slide[data-light] .p-hold{background:#f6dcdc;color:#a53030}.slide[data-light] .p-up{background:#f8e5cc;color:#9a5a12}
+.slide[data-light] .chip{background:#f8e5cc;color:#9a5a12}
+.slide[data-light] .avatar{color:#fff}
+.slide[data-light] tr.rowc:hover td{background:color-mix(in srgb,var(--green) 12%,#fff)}
+.slide[data-light] input[type=range]{accent-color:var(--green)}
+#stage.light #foot .wm,#stage.light #pg{color:#1b2430}#stage.light #sec{color:#5a6577}
+#stage.light #segs span{background:#cfc6ae}#stage.light #segs span.on,#stage.light #segs span.cur{background:var(--accent)}
+#stage.light .fbtn{background:#fff;color:#1b2430;border-color:#d9d0bb}
+/* animasi masuk beragam */
+@keyframes slideL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes flip{from{opacity:0;transform:perspective(700px) rotateX(-80deg)}to{opacity:1;transform:none}}
+@keyframes blur{from{opacity:0;filter:blur(18px);transform:scale(1.08)}to{opacity:1;filter:none;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-70px)}to{opacity:1;transform:none}}
+@keyframes spin{from{opacity:0;transform:rotate(-14deg) scale(.7)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -165,7 +262,7 @@ input[type=range]{height:6px}
 <div id="bg"><div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div><div class="grid"></div><canvas id="wv"></canvas><div class="vig"></div></div>
 
 <!-- 1 COVER -->
-<section class="slide cover" data-title="Sampul">
+<section class="slide cover" data-title="Sampul" data-pal="blue" data-an="rise" data-wp="r" data-wm="">
   <div class="coverL cover0">
     <div class="wm">KELOMPOK II<i></i></div>
     <div class="kicker">Makalah UTS · Manajemen Strategik</div>
@@ -189,7 +286,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 2 TIM -->
-<section class="slide" data-title="Tim dan alur presentasi">
+<section class="slide" data-title="Tim dan alur presentasi" data-pal="emerald" data-m="dots" data-cs="glass" data-hs="left" data-an="slideL" data-wp="r" data-wm="02">
   <div class="kicker">Kelompok II</div><h2>Tim penyusun dan alur presentasi</h2>
   <div class="grid" style="grid-template-columns:1fr 1.5fr;gap:28px">
     <div class="card"><h3>Anggota kelompok</h3>
@@ -213,7 +310,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 3 RINGKASAN -->
-<section class="slide" data-title="Ringkasan eksekutif">
+<section class="slide" data-title="Ringkasan eksekutif" data-pal="amber" data-m="stripes" data-cs="neon" data-hs="box" data-an="zoom" data-wp="l" data-wm="03">
   <div class="kicker">Ringkasan eksekutif</div><h2>Empat keputusan portofolio pada skenario krisis 2030</h2>
   <div class="hint" style="margin-bottom:8px">Klik kartu untuk melihat rincian keputusan</div>
   <div class="grid g4" id="ringkas">
@@ -227,12 +324,12 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 4 SECTION 1 -->
-<section class="slide section" data-title="01 Pendahuluan">
+<section class="slide section" data-title="01 Pendahuluan" data-pal="violet" data-m="rings" data-an="zoom" data-wp="r" data-wm="">
   <div class="no">01</div><h1>Pendahuluan</h1><p>Mengapa susu dan kompos, apa yang ditanyakan, dan bagaimana kami menilainya</p>
 </section>
 
 <!-- 5 LATAR -->
-<section class="slide" data-title="Latar belakang">
+<section class="slide" data-title="Latar belakang" data-pal="lgreen" data-m="topo" data-cs="paper" data-hs="under" data-an="blur" data-wp="r" data-wm="05" data-light="1">
   <div class="kicker">Latar belakang</div><h2>Susu dan pupuk adalah komoditas prioritas yang belum digarap</h2>
   <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:22px">
     <div>
@@ -256,7 +353,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 6 RUMUSAN -->
-<section class="slide" data-title="Rumusan masalah">
+<section class="slide" data-title="Rumusan masalah" data-pal="teal" data-m="scan" data-cs="outline" data-hs="huge" data-an="slideR" data-wp="l" data-wm="06">
   <div class="kicker">Rumusan masalah</div><h2>Lima pertanyaan, lima alat analisis</h2>
   <div class="hint" style="margin-bottom:8px">Klik pertanyaan untuk membuka alat analisisnya</div>
   <div class="grid" style="gap:10px" id="rumusan">
@@ -270,7 +367,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 7 HORIZON -->
-<section class="slide" data-title="Tiga horizon penilaian">
+<section class="slide" data-title="Tiga horizon penilaian" data-pal="rose" data-m="radar" data-cs="grad" data-hs="center" data-an="flip" data-wp="r" data-wm="07">
   <div class="kicker">Pendekatan analisis</div><h2>Tiga horizon penilaian, dari operasi awal sampai uji krisis</h2>
   <div class="tabs" id="hz">
     <button class="on" data-p="0">H1 · Okt 2026 – Sep 2027</button><button data-p="1">H2 · Okt 2027 – 2029</button><button data-p="2">H3 · 30 Juni 2030</button><button data-p="3">→ 2031</button>
@@ -285,12 +382,12 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 8 SECTION 2 -->
-<section class="slide section" data-title="02 Analisis">
+<section class="slide section" data-title="02 Analisis" data-pal="crimson" data-m="corner" data-an="drop" data-wp="l" data-wm="">
   <div class="no">02</div><h1>Analisis</h1><p>Pilihan usaha, model bisnis, strategi tahun pertama, dan ekspansi pasar</p>
 </section>
 
 <!-- 9 WILAYAH -->
-<section class="slide" data-title="Peran wilayah C, A, B">
+<section class="slide" data-title="Peran wilayah C, A, B" data-pal="lblue" data-m="blueprint" data-cs="paper" data-hs="left" data-an="zip" data-wp="r" data-wm="09" data-light="1">
   <div class="kicker">2.1 Pemilihan usaha</div><h2>Produksi di C, pasar diperluas bertahap ke A dan B</h2>
   <div class="tabs" id="wil"><button class="on">C · Basis usaha</button><button>A · Pasar terbesar</button><button>B · Pasar terhubung</button></div>
   <div class="panel on"><div class="grid g2"><div class="card"><div class="grid g2"><div><div class="big">26 juta</div><p>penduduk</p></div><div><div class="big">Rp4 juta</div><p>UMR</p></div></div><p style="margin-top:10px">Lahan relatif datar; sebagian akses terbatas.</p></div><div class="card"><span class="lbl">Peran yang diusulkan</span><p style="font-size:17px">Basis pengolahan, pengumpulan susu, pasar awal, kemitraan kompos.</p></div></div></div>
@@ -300,7 +397,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 10 PRODUK -->
-<section class="slide" data-title="Pemilihan produk">
+<section class="slide" data-title="Pemilihan produk" data-pal="ice" data-m="tri" data-cs="glass" data-hs="under" data-an="spin" data-wp="l" data-wm="10">
   <div class="kicker">2.1 Pemilihan produk</div><h2>Empat produk dari satu bahan baku, plus lini limbah</h2>
   <div class="tabs" id="prod"><button class="on">Susu pasteurisasi</button><button>Yogurt</button><button>Keju segar</button><button>Kompos ternak</button></div>
   <div class="panel on"><div class="card"><span class="pill p-keep">PRODUK UTAMA</span><span class="lbl">Pembeli awal</span><p>Toko pangan dan koperasi konsumen C</p><span class="lbl">Peran</span><p>Ukuran ekonomis mendukung keterjangkauan dan pembelian ulang</p><span class="lbl">Yang diukur</span><p>Liter lulus penerimaan, % terjual, pembelian ulang, retur</p></div></div>
@@ -311,7 +408,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 11 BMC -->
-<section class="slide" data-title="Business Model Canvas">
+<section class="slide" data-title="Business Model Canvas" data-pal="sunset" data-m="bigdots" data-cs="outline" data-hs="box" data-an="zip" data-wp="r" data-wm="11">
   <div class="kicker">2.2 Model bisnis</div><h2 style="margin-bottom:10px">Business Model Canvas PT Pangan Lestari C</h2>
   <div class="hint" style="margin-bottom:6px">Arahkan kursor ke kotak untuk menyorotnya</div>
   <style>
@@ -335,7 +432,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 12 KANAL + KAS -->
-<section class="slide" data-title="Analisis model bisnis: kanal dan kas">
+<section class="slide" data-title="Analisis model bisnis: kanal dan kas" data-pal="emerald" data-m="wave" data-cs="neon" data-hs="left" data-an="slideL" data-wp="l" data-wm="12">
   <div class="kicker">2.2 Analisis model bisnis</div><h2>Dua kanal penjualan, dua profil kas yang berbeda</h2>
   <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:20px">
     <div>
@@ -355,7 +452,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 13 VRIO -->
-<section class="slide" data-title="VRIO">
+<section class="slide" data-title="VRIO" data-pal="lviolet" data-m="tri" data-cs="paper" data-hs="under" data-an="blur" data-wp="r" data-wm="13" data-light="1">
   <div class="kicker">2.2.1 Uji sumber daya strategis</div><h2>VRIO: keunggulan paling potensial ada pada pasokan dan data</h2>
   <div class="hint" style="margin-bottom:6px">Klik baris untuk membaca implikasinya</div>
   <table><thead><tr><th>Sumber daya</th><th>V</th><th>R</th><th>I</th><th>O</th><th>Pembacaan VRIO</th></tr></thead><tbody id="vrio">
@@ -370,7 +467,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 14 LIMA P -->
-<section class="slide" data-title="Lima P Mintzberg">
+<section class="slide" data-title="Lima P Mintzberg" data-pal="amber" data-m="vstripe" data-cs="brutal" data-hs="huge" data-an="drop" data-wp="l" data-wm="14">
   <div class="kicker">2.3 Perumusan, implementasi, evaluasi</div><h2>Lima P strategi Mintzberg diterapkan pada usaha susu dan kompos</h2>
   <div class="tabs" id="lima"><button class="on">Plan</button><button>Ploy</button><button>Pattern</button><button>Position</button><button>Perspective</button></div>
   <style>.lp{display:none}.lp.on{display:grid;animation:in .25s ease}</style>
@@ -383,7 +480,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 15 RANTAI NILAI -->
-<section class="slide" data-title="Rantai nilai">
+<section class="slide" data-title="Rantai nilai" data-pal="teal" data-m="circuit" data-cs="glass" data-hs="box" data-an="zoom" data-wp="r" data-wm="15">
   <div class="kicker">2.3.1 Prioritas rantai nilai</div><h2>Setiap tahap mencatat bukti yang bisa diperiksa</h2>
   <div class="grid g4" id="rn">
     <div class="card clickable" data-t="Catat asal, waktu ambil, dan hasil uji penerimaan susu"><span class="pill p-keep">TIM OPERASI</span><h3 style="margin-top:8px">Pengadaan</h3></div>
@@ -400,7 +497,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 16 ROADMAP -->
-<section class="slide" data-title="Roadmap tahun pertama">
+<section class="slide" data-title="Roadmap tahun pertama" data-pal="rose" data-m="lattice" data-cs="grad" data-hs="left" data-an="slideR" data-wp="l" data-wm="16">
   <div class="kicker">2.3.2 Implementasi tahun pertama</div><h2>Roadmap Okt 2026 – Sep 2027 dengan tiga titik keputusan</h2>
   <div class="grid g4" id="road">
     <div class="card clickable" data-k="0"><span class="chip">Okt–Des 2026</span><h3 style="margin-top:8px">1 · Persiapan</h3></div>
@@ -413,7 +510,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 17 INDIKATOR -->
-<section class="slide" data-title="Pengendalian dan membaca indikator">
+<section class="slide" data-title="Pengendalian dan membaca indikator" data-pal="lime" data-m="eq" data-cs="outline" data-hs="under" data-an="rise" data-wp="r" data-wm="17">
   <div class="kicker">2.3.2 Pengendalian</div><h2>Lima batas kendali dan cara membacanya</h2>
   <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:18px">
     <div>
@@ -441,7 +538,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 18 EKSPANSI -->
-<section class="slide" data-title="Perluasan pasar dan uji muatan">
+<section class="slide" data-title="Perluasan pasar dan uji muatan" data-pal="ice" data-m="topo" data-cs="neon" data-hs="center" data-an="flip" data-wp="l" data-wm="18">
   <div class="kicker">2.4 Perluasan pasar · 2.4.1 Uji kelayakan</div><h2>Mulai Oktober 2027: perdalam C, uji A dan B bertahap</h2>
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px">
     <div>
@@ -462,12 +559,12 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 19 SECTION krisis -->
-<section class="slide section" data-title="2.5 Uji krisis 30 Juni 2030">
+<section class="slide section" data-title="2.5 Uji krisis 30 Juni 2030" data-pal="crimson" data-m="rings" data-an="spin" data-wp="r" data-wm="">
   <div class="no">2.5</div><h1>Uji krisis 30 Juni 2030</h1><p>Portofolio dan struktur operasi diuji ketika tiga asumsi awal berubah sekaligus</p>
 </section>
 
 <!-- 20 GUNCANGAN -->
-<section class="slide" data-title="Tiga guncangan">
+<section class="slide" data-title="Tiga guncangan" data-pal="crimson" data-m="hazard" data-cs="brutal" data-hs="box" data-an="drop" data-wp="l" data-wm="20">
   <div class="kicker">2.5 Skenario krisis</div><h2>Tiga guncangan menekan volume, margin, dan modal kerja</h2>
   <div class="grid g3" id="gc">
     <div class="card clickable" data-t="Bandingkan transaksi tahun ini vs periode sama tahun lalu, per ukuran kemasan dan kanal; lihat harga bersih setelah potongan dan promosi."><span class="pill p-sel">1 · PERMINTAAN</span><h3 style="margin-top:8px">Daya beli C turun</h3><p>Volume per transaksi turun atau konsumen bergeser ke kemasan ekonomis</p></div>
@@ -480,7 +577,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 21 BCG -->
-<section class="slide" data-title="Matriks BCG interaktif">
+<section class="slide" data-title="Matriks BCG interaktif" data-pal="blue" data-m="blueprint" data-cs="glass" data-hs="left" data-an="zoom" data-wp="r" data-wm="21">
   <div class="kicker">2.5.1 Pemetaan portofolio</div><h2 style="margin-bottom:8px">Matriks BCG semester I 2030 (pasar gabungan A, B, C)</h2>
   <div class="grid" style="grid-template-columns:600px 1fr;gap:18px;flex:1;min-height:0">
     <svg id="bcg" viewBox="0 0 600 400" style="background:var(--card);border:1px solid var(--line);border-radius:12px;width:600px;height:400px"></svg>
@@ -501,7 +598,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 22 DAMPAK BIAYA -->
-<section class="slide" data-title="Dampak biaya rute C–A">
+<section class="slide" data-title="Dampak biaya rute C–A" data-pal="sunset" data-m="rings" data-cs="grad" data-hs="huge" data-an="slideL" data-wp="l" data-wm="22">
   <div class="kicker">2.5.2 Dampak biaya</div><h2>Rute C–A: margin per liter turun dari Rp2.000 ke minus</h2>
   <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:18px">
     <div class="card"><h3>Kalkulator margin per liter (simulasi)</h3>
@@ -521,7 +618,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 23 KEPUTUSAN RUTE + PORTOFOLIO -->
-<section class="slide" data-title="Keputusan rute dan portofolio">
+<section class="slide" data-title="Keputusan rute dan portofolio" data-pal="amber" data-m="checker" data-cs="outline" data-hs="under" data-an="zip" data-wp="r" data-wm="23">
   <div class="kicker">2.5.2 Keputusan rute dan portofolio</div><h2>Aturan pelepasan produk ke rute A melalui B</h2>
   <div class="grid" style="grid-template-columns:1fr 1.1fr;gap:18px">
     <div class="card"><h3>Uji pelepasan (centang syarat)</h3>
@@ -544,7 +641,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 24 KEJU -->
-<section class="slide" data-title="Analisis penangguhan keju">
+<section class="slide" data-title="Analisis penangguhan keju" data-pal="lamber" data-m="bigdots" data-cs="paper" data-hs="center" data-an="blur" data-wp="l" data-wm="24" data-light="1">
   <div class="kicker">2.5.2 Analisis penangguhan keju</div><h2>Menangguhkan keju memperbaiki kas sekitar Rp6 juta per bulan</h2>
   <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:18px">
     <div class="card"><h3>Kapan biaya penyelesaian kontrak kembali?</h3>
@@ -559,7 +656,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 25 RESTRUKTURISASI -->
-<section class="slide" data-title="Restrukturisasi">
+<section class="slide" data-title="Restrukturisasi" data-pal="violet" data-m="scan" data-cs="glass" data-hs="box" data-an="slideR" data-wp="r" data-wm="25">
   <div class="kicker">2.5.2 Restrukturisasi</div><h2>Empat tuas restrukturisasi: operasi, biaya, dan modal kerja</h2>
   <div class="grid g4" id="rs">
     <div class="card clickable" data-t="Negosiasi ulang pasokan susu melalui kontrak volume bertahap."><div class="avatar">1</div><h3 style="margin-top:8px">Pengadaan</h3></div>
@@ -573,12 +670,12 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 26 SECTION 3 -->
-<section class="slide section" data-title="03 Evaluasi dan rekomendasi">
+<section class="slide section" data-title="03 Evaluasi dan rekomendasi" data-pal="emerald" data-m="sun" data-an="zoom" data-wp="l" data-wm="">
   <div class="no">03</div><h1>Evaluasi dan rekomendasi</h1><p>Apa kata literatur tentang strategi ini, dan langkah apa yang kami usulkan</p>
 </section>
 
 <!-- 27 LITERATUR -->
-<section class="slide" data-title="Tujuh pelajaran literatur">
+<section class="slide" data-title="Tujuh pelajaran literatur" data-pal="lpaper" data-m="ruled" data-cs="paper" data-hs="left" data-an="slideL" data-wp="r" data-wm="27" data-light="1">
   <div class="kicker">3.1 Evaluasi berdasarkan literatur</div><h2 style="margin-bottom:8px">Tujuh pelajaran dan penerapannya</h2>
   <div class="hint" style="margin-bottom:6px">Klik baris untuk melihat penerapannya</div>
   <table><thead><tr><th>#</th><th>Sumber</th><th>Pelajaran</th></tr></thead><tbody id="lit">
@@ -594,7 +691,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 28 REKOMENDASI -->
-<section class="slide" data-title="Roadmap 2030–2032">
+<section class="slide" data-title="Roadmap 2030–2032" data-pal="teal" data-m="lattice" data-cs="neon" data-hs="huge" data-an="rise" data-wp="l" data-wm="28">
   <div class="kicker">3.2 Rekomendasi</div><h2>Tahapan pelaksanaan setelah evaluasi semester I 2030</h2>
   <div class="tabs" id="rek"><button class="on">Jul–Sep 2030</button><button>Okt–Des 2030</button><button>2031</button><button>2032+</button></div>
   <div class="panel on"><div class="grid g2"><div class="card"><span class="pill p-keep">STABILKAN</span><ul style="margin-top:10px"><li>Pertahankan susu ekonomis</li><li>Pilih varian yogurt</li><li>Tangguhkan produksi rutin keju</li><li>Uji rute pengalihan via B</li></ul></div><div class="out"><span class="lbl" style="margin-top:0">Ukuran berhasil</span><div class="n" style="font-size:16px">Margin produk–rute positif; bets tertelusur; kas 13 minggu terjaga</div></div></div></div>
@@ -605,7 +702,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 29 RISIKO -->
-<section class="slide" data-title="Risiko dan mitigasi">
+<section class="slide" data-title="Risiko dan mitigasi" data-pal="rose" data-m="corner" data-cs="brutal" data-hs="under" data-an="flip" data-wp="r" data-wm="29">
   <div class="kicker">3.2 Risiko dan mitigasi</div><h2 style="margin-bottom:8px">Lima risiko utama yang harus dijaga</h2>
   <div class="hint" style="margin-bottom:6px">Klik risiko untuk melihat tanda awal dan mitigasi</div>
   <div class="grid" style="grid-template-columns:1fr 1.3fr;gap:16px">
@@ -625,7 +722,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 30 KESIMPULAN -->
-<section class="slide cover" data-title="Kesimpulan">
+<section class="slide cover" data-title="Kesimpulan" data-pal="gold" data-m="sun" data-cs="glass" data-hs="center" data-an="zoom" data-wp="l" data-wm="30">
   <div class="kicker">Kesimpulan</div>
   <h1 style="font-size:36px">Usaha susu dan kompos di Wilayah C layak, asalkan tumbuh dengan bukti, bukan dengan asumsi</h1>
   <div class="grid g4" style="margin:26px 0">
@@ -638,7 +735,7 @@ input[type=range]{height:6px}
 </section>
 
 <!-- 31 TERIMA KASIH + REFERENSI -->
-<section class="slide" data-title="Terima kasih dan referensi">
+<section class="slide" data-title="Terima kasih dan referensi" data-pal="lpaper" data-m="dots" data-cs="paper" data-hs="under" data-an="slideR" data-wp="r" data-wm="31" data-light="1">
   <div class="kicker">Terima kasih · Sesi tanya jawab dan diskusi</div><h2 style="font-size:28px">Kelompok II · Program Magister Manajemen · Universitas Islam Jakarta</h2>
   <p class="sub" style="margin-bottom:12px">Ali Karim Amrulloh · Qurota Aini · Bowo Sulystiantoro · Muh. Yasser Nasution · Nefsi Harlinda</p>
   <div class="card"><h3>Daftar pustaka</h3>
@@ -843,7 +940,7 @@ go=function(n){_go(n);enter()};
 function enter(){
   const s=slides[cur];
   const els=$$('.kicker,h2,.wm,.lead,.pills>span,.stats>div,.names,.chips>span,.hint,.card,.tabs,.out,table,.inti,.no,h1,.avatar,#bmc>div,#orbit',s).filter(e=>!e.closest('.panel:not(.on)'));
-  els.forEach((e,i)=>{e.style.animation='none';void e.offsetWidth;e.style.animation=`rise .65s cubic-bezier(.2,.8,.2,1) ${Math.min(i,24)*55}ms backwards`+((e.matches('h1,.no'))?', sheen 6s linear infinite':'');});
+  els.forEach((e,i)=>{e.style.animation='none';void e.offsetWidth;e.style.animation=`${(()=>{const a=s.dataset.an||'rise';return a==='zip'?(i%2?'slideR':'slideL'):a})()} .65s cubic-bezier(.2,.8,.2,1) ${Math.min(i,24)*55}ms backwards`+((e.matches('h1,.no'))?', sheen 6s linear infinite':'');});
   $$('.big:not([id]),.stats b',s).forEach(countUp);
   $$('#segs span').forEach((x,i)=>x.classList.toggle('cur',i===Math.floor(cur/slides.length*10)));
   if(auto)apRestart();
@@ -951,9 +1048,11 @@ fit();enter();
     requestAnimationFrame(loop);
   })();
 })();
-const SEC_COL=[['#2f6fe0','#e8b86a','#2fa6a0'],['#2f6fe0','#2fa6a0','#7db0ff'],['#4a6fe8','#9a6fe0','#2f9fe0'],['#d24b4b','#e8883a','#8a2f6a'],['#2fa06a','#e8b86a','#2fa6a0'],['#e8b86a','#2f6fe0','#d46fa0']];
+const PALJ={"blue": ["#2f6fe0", "#e8b86a", "#2fa6a0"], "emerald": ["#1f9d6b", "#e8d36a", "#2f6fe0"], "amber": ["#e8883a", "#e8c24a", "#d24b4b"], "violet": ["#7a5be0", "#e86fa8", "#2f6fe0"], "teal": ["#16a6a0", "#2f6fe0", "#6fe0a8"], "rose": ["#e04a8a", "#7a5be0", "#e8b86a"], "crimson": ["#d24b4b", "#e8883a", "#8a2f6a"], "ice": ["#5fb0e8", "#9fb8ff", "#2fa6a0"], "sunset": ["#ff7a45", "#e04a8a", "#7a5be0"], "lime": ["#7ac143", "#16a6a0", "#e8d36a"], "gold": ["#e8b86a", "#2f6fe0", "#d46fa0"], "lgreen": ["#cfe8d6", "#f2e8c4", "#d6ecf0"], "lblue": ["#cfe0f5", "#f4e6c8", "#d6ecf0"], "lviolet": ["#ddd2f7", "#f7d9e6", "#d2e3f7"], "lamber": ["#f6dca4", "#f9ecc8", "#f2d0b0"], "lpaper": ["#e4e0d0", "#efe6cf", "#dfe6ee"]};
 const _enter=enter;
-enter=function(){_enter();const k=cur<3?0:cur<7?1:cur<18?2:cur<25?3:cur<29?4:5;const b=$('#bg'),c=SEC_COL[k];b.style.setProperty('--c1',c[0]);b.style.setProperty('--c2',c[1]);b.style.setProperty('--c3',c[2])};
+enter=function(){_enter();const s=slides[cur],p=PALJ[s.dataset.pal]||PALJ.blue,b=$('#bg');
+  b.style.setProperty('--c1',p[0]);b.style.setProperty('--c2',p[1]);b.style.setProperty('--c3',p[2]);
+  $('#stage').classList.toggle('light',!!s.dataset.light)};
 enter();
 
 </script>
