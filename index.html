@@ -491,6 +491,11 @@ select,input[type=number]{font-size:15.5px}
 #nav button::after{left:10px;right:10px;bottom:0;height:2px}
 #nav button i{margin-right:4px}
 #ctr{font-size:12.5px;padding:6px 16px}
+/* dock diperkecil */
+#viewport{bottom:50px}
+#dock{bottom:8px;right:16px;gap:8px}
+#dock button{height:32px;min-width:32px;padding:0 14px;font-size:12.5px}
+#dock button.sq{width:32px;padding:0}
 @media (max-width:1000px){#nav button{padding:8px 8px;font-size:13px}#dock button{height:44px;padding:0 14px;font-size:13px}#dock button.sq{width:44px}}
 @media print{#top,#dock{display:none!important}#stage{border-radius:0;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
@@ -1007,7 +1012,7 @@ const dec=(n,d=2)=>n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFrac
 const slides=$$('.slide'); let cur=0;
 
 /* scaling */
-function fit(){const w=innerWidth-40,h=innerHeight-46-78;const s=Math.min(w/1280,h/720);$('#stage').style.transform='scale('+s+')';
+function fit(){const w=innerWidth-40,h=innerHeight-46-50;const s=Math.min(w/1280,h/720);$('#stage').style.transform='scale('+s+')';
   const sw=1280*s,l=(innerWidth-sw)/2;$('#aPrev').style.left=(l-62)+'px';$('#aNext').style.left=(l+sw+16)+'px'}
 addEventListener('resize',fit);fit();
 
