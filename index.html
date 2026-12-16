@@ -413,6 +413,32 @@ select,input[type=number]{border-radius:0;background:#0b0a08;border-color:color-
 .section h1{font-size:50px;color:#fcf4da}
 .section h1::before{content:"";display:block;width:96px;height:1px;margin-bottom:20px;background:linear-gradient(90deg,var(--accent),transparent)}
 .section p{font:italic 400 21px var(--serif);color:#d2c9b4}
+
+/* ===================== MODEL BARU: nav atas, kartu besar, dock pil ===================== */
+#viewport{top:76px;bottom:92px}
+#stage{border-radius:28px;border:1px solid rgba(233,200,114,.28);box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.5)}
+#frame{display:none}
+#foot,.arr{display:none!important}
+#top{height:76px;background:transparent;border:0;border-image:none;padding:0 28px;display:flex;align-items:center;gap:20px}
+#oldtop{display:none}
+#top .brand{font:800 19px var(--sans);letter-spacing:.36em;color:#f6e3a8;white-space:nowrap}
+#nav{display:flex;gap:6px;margin:0 auto;align-items:center}
+#nav button{font:500 16px var(--sans);color:#a0967f;background:transparent;border:0;padding:10px 16px;cursor:pointer;position:relative;white-space:nowrap;transition:color .2s}
+#nav button::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:3px;border-radius:3px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+#nav button:hover{color:#f6e3a8}
+#nav button.on{color:#fff;font-weight:700}
+#nav button.on::after{transform:scaleX(1)}
+#nav button i{font-style:normal;color:var(--gold);margin-right:6px;font-weight:600}
+#ctr{font:700 16px var(--sans);letter-spacing:.06em;color:#f6e3a8;background:#0f0e0b;border:1px solid rgba(233,200,114,.32);border-radius:99px;padding:12px 26px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#dock{position:fixed;right:24px;bottom:18px;display:flex;gap:12px;z-index:9;align-items:center}
+#dock button{font:600 16px var(--sans);color:#f6e3a8;background:#0f0e0b;border:1px solid rgba(233,200,114,.32);border-radius:99px;height:52px;min-width:52px;padding:0 24px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+#dock button:hover{background:#1a170e;border-color:#f6df9b;transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 22px rgba(233,200,114,.22)}
+#dock button.on{background:linear-gradient(180deg,#f8e4a4,#c79b3b);color:#1a1405;border-color:#f8e4a4}
+#dock button.sq{padding:0;width:52px}
+.noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
+.noanim #fx,.noanim #wv,.noanim #bg .bl,.noanim #glow,.noanim #sweep{display:none!important}
+@media (max-width:1000px){#nav button{padding:8px 8px;font-size:13px}#dock button{height:44px;padding:0 14px;font-size:13px}#dock button.sq{width:44px}}
+@media print{#top,#dock{display:none!important}#stage{border-radius:0;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -915,8 +941,9 @@ select,input[type=number]{border-radius:0;background:#0b0a08;border-color:color-
 <div id="foot"><span class="wm">KELOMPOK II<i></i></span><div id="segs"></div><span id="sec"></span><span id="pg"></span><button class="fbtn" id="bAuto" title="Putar otomatis (P)">▶</button><button class="fbtn" id="bOv" title="Daftar (G)">▦</button><button class="fbtn" id="bPrev" title="Sebelumnya">‹</button><button class="fbtn" id="bNext" title="Lanjut">›</button><button class="fbtn" id="bFs" title="Layar penuh (F)">⛶</button></div>
 </div></div>
 
-<header id="top"><button class="tbtn" id="bX" title="Daftar slide">✕</button><div class="ttl"><b>Strategi Pengembangan Usaha Susu dan Kompos di Wilayah C</b><small>Folder · Tugas Kelompok · Manajemen Strategik · Kelompok II</small></div><div class="r"><button class="tbtn" id="tOv">Daftar slide</button><button class="tbtn" id="tFs">Layar penuh</button></div></header>
+<header id="top"><span class="brand">KELOMPOK II</span><nav id="nav"></nav><span id="ctr">01 / 31</span><div id="oldtop"><button class="tbtn" id="bX" title="Daftar slide">✕</button><div class="ttl"><b>Strategi Pengembangan Usaha Susu dan Kompos di Wilayah C</b><small>Folder · Tugas Kelompok · Manajemen Strategik · Kelompok II</small></div><div class="r"><button class="tbtn" id="tOv">Daftar slide</button><button class="tbtn" id="tFs">Layar penuh</button></div></div></header>
 <button class="arr" id="aPrev">‹</button><button class="arr" id="aNext">›</button>
+<div id="dock"></div>
 <div id="ov"><h3>Daftar slide</h3><div id="ovg"></div></div>
 
 <script>
@@ -926,7 +953,7 @@ const dec=(n,d=2)=>n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFrac
 const slides=$$('.slide'); let cur=0;
 
 /* scaling */
-function fit(){const w=innerWidth-200,h=innerHeight-64-36;const s=Math.min(w/1280,h/720);$('#stage').style.transform='scale('+s+')';
+function fit(){const w=innerWidth-96,h=innerHeight-76-92;const s=Math.min(w/1280,h/720);$('#stage').style.transform='scale('+s+')';
   const sw=1280*s,l=(innerWidth-sw)/2;$('#aPrev').style.left=(l-62)+'px';$('#aNext').style.left=(l+sw+16)+'px'}
 addEventListener('resize',fit);fit();
 
@@ -1207,13 +1234,33 @@ fit();enter();
     requestAnimationFrame(loop);
   })();
 })();
+
+/* ===== model baru: nav seksi, penghitung, dock ===== */
+(function(){
+  const SEC=[['Pembuka',0],['Pendahuluan',3],['Analisis',7],['Uji krisis 2030',18],['Evaluasi',25],['Penutup',29]];
+  const nav=$('#nav');
+  SEC.forEach(([n,s],k)=>{const b=document.createElement('button');b.innerHTML=(k?'<i>0'+k+'</i>':'')+n;b.onclick=()=>go(s);nav.appendChild(b)});
+  const dock=$('#dock');
+  const lab={bOv:'≡ Agenda',bAuto:'▶',bPrev:'←',bNext:'→',bFs:'⤢'};
+  ['bOv','bAuto','bPrev','bNext','bFs'].forEach(id=>{const b=$('#'+id);b.textContent=lab[id];b.classList.remove('fbtn');if(id!=='bOv')b.classList.add('sq');dock.appendChild(b)});
+  $('#bAuto').title='Putar otomatis (P)';
+  const pr=document.createElement('button');pr.id='bPrint';pr.textContent='Cetak';pr.title='Cetak atau simpan PDF';pr.onclick=()=>window.print();dock.appendChild(pr);
+  const an=document.createElement('button');an.id='bAnim';dock.appendChild(an);
+  function setAnim(on){document.body.classList.toggle('noanim',!on);an.textContent='Animasi: '+(on?'nyala':'mati')+' (A)'}
+  let animOn=true;an.onclick=()=>{animOn=!animOn;setAnim(animOn)};setAnim(true);
+  addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='a'||e.key==='A'){animOn=!animOn;setAnim(animOn)}});
+  window.__chrome=function(){
+    const k=SEC.reduce((a,[,s],i)=>cur>=s?i:a,0);
+    $$('#nav button').forEach((b,i)=>b.classList.toggle('on',i===k));
+    $('#ctr').textContent=String(cur+1).padStart(2,'0')+' / '+slides.length};
+})();
 const PALJ={"blue":["#1e3f8f","#c9a24a","#14305f"],"emerald":["#0e6b4a","#c9a24a","#0a3d2c"],"amber":["#a87a1e","#e0b85a","#5a3f0c"],"violet":["#5a2f8f","#e0a98e","#2e1a52"],"teal":["#0d6f78","#c9a24a","#08434a"],"rose":["#7d1f3f","#e0a28e","#4a0f26"],"crimson":["#8a2424","#c9a24a","#4a1010"],"ice":["#4a6f9f","#cfd9e8","#1f3350"],"sunset":["#a8521f","#e8a56a","#5a2a0e"],"lime":["#5c6e22","#d4bf6a","#2e380f"],"gold":["#b8892b","#f3d98c","#6b4d10"],"lgreen":["#1d6b4c","#c9a24a","#e7efe0"],"lblue":["#234a8a","#c9a24a","#e3e9f3"],"lviolet":["#5a3a8f","#c9a24a","#ece5f4"],"lamber":["#a9691a","#c9a24a","#f6e8cc"],"lpaper":["#34456b","#c9a24a","#ece8dd"]};var ACC="#e9c872";
 const _enter=enter;
 enter=function(){_enter();const s=slides[cur],p=PALJ[s.dataset.pal]||PALJ.blue,b=$('#bg');
   b.style.setProperty('--c1',p[0]);b.style.setProperty('--c2',p[1]);b.style.setProperty('--c3',p[2]);
   $('#stage').classList.toggle('light',!!s.dataset.light);
   ACC=(getComputedStyle(s).getPropertyValue('--accent')||'').trim()||'#e9c872';$('#stage').style.setProperty('--fa',ACC);
-  const sw=$('#sweep');sw.classList.remove('go');void sw.offsetWidth;sw.classList.add('go')};
+  const sw=$('#sweep');sw.classList.remove('go');void sw.offsetWidth;sw.classList.add('go');window.__chrome&&window.__chrome()};
 enter();
 
 </script>
