@@ -595,6 +595,17 @@ body.imm:not(.rot) #stage{touch-action:manipulation}
 #swh{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:14;background:rgba(10,9,7,.88);border:1px solid rgba(233,200,114,.45);color:#f6e3a8;font:600 15px var(--sans);padding:14px 20px;border-radius:16px;pointer-events:none;opacity:0;transition:opacity .5s;text-align:center;line-height:1.5}
 #swh.on{opacity:1}
 #swh b{display:block;font-size:22px;letter-spacing:.3em;margin-bottom:4px}
+/* ===== dock ramping (laptop) ===== */
+@media (min-width:821px){
+  #dock{gap:2px;right:18px;bottom:8px;padding:3px;background:rgba(12,11,8,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(233,200,114,.26);border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  #dock button,#dock button.sq{height:30px;min-width:30px;width:30px;padding:0;font-size:15px;line-height:1;background:transparent;border:0;box-shadow:none;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;transform:none}
+  #dock button:hover{background:rgba(233,200,114,.16);transform:none;box-shadow:none}
+  #dock button.on{background:linear-gradient(180deg,#f8e4a4,#c79b3b);color:#1a1405}
+  #dock #bFs{width:auto;padding:0 14px 0 11px;margin-left:3px;gap:6px;font-size:12.5px;letter-spacing:.04em;background:linear-gradient(180deg,#f8e4a4,#c79b3b);color:#1a1405}
+  #dock #bFs:hover{background:linear-gradient(180deg,#fff0bd,#d6aa4a)}
+  #dock #bAnim.off{opacity:.45}
+  #dock .sep{width:1px;height:16px;background:rgba(233,200,114,.26);margin:0 4px}
+}
 /* ===== MODE PRESENTASI (layar penuh) ===== */
 #pbar,#laser,#blank{display:none}
 body.imm #pbar{display:block;position:fixed;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);z-index:13;pointer-events:none}
@@ -1455,12 +1466,13 @@ fit();enter();
   const nav=$('#nav');
   SEC.forEach(([n,s],k)=>{const b=document.createElement('button');b.innerHTML=(k?'<i>0'+k+'</i>':'')+n;b.onclick=()=>go(s);nav.appendChild(b)});
   const dock=$('#dock');
+  const DESK=matchMedia('(pointer:fine)').matches&&innerWidth>820;
   const lab={bOv:'≡ Agenda',bAuto:'▶',bPrev:'←',bNext:'→',bFs:'⤢'};
-  ['bOv','bAuto','bPrev','bNext','bFs'].forEach(id=>{const b=$('#'+id);b.textContent=lab[id];if(id==='bFs'&&matchMedia('(pointer:fine)').matches){b.textContent='⛶ Presentasi';b.title='Mode presentasi layar penuh (F)';b.classList.remove('sq')}b.classList.remove('fbtn');if(id!=='bOv')b.classList.add('sq');dock.appendChild(b)});
+  ['bOv','bAuto','bPrev','bNext','bFs'].forEach(id=>{const b=$('#'+id);b.textContent=lab[id];if(DESK&&id==='bOv'){b.textContent='☰';b.title='Daftar slide (G)'}if(DESK&&id==='bPrev')b.title='Sebelumnya (←)';if(DESK&&id==='bNext')b.title='Lanjut (→)';if(id==='bFs'&&matchMedia('(pointer:fine)').matches){b.textContent='⛶ Presentasi';b.title='Mode presentasi layar penuh (F)';b.classList.remove('sq')}b.classList.remove('fbtn');if(id!=='bOv')b.classList.add('sq');dock.appendChild(b)});
   $('#bAuto').title='Putar otomatis (P)';
-  const pr=document.createElement('button');pr.id='bPrint';pr.textContent='Cetak';pr.title='Cetak atau simpan PDF';pr.onclick=()=>window.print();dock.appendChild(pr);
+  const pr=document.createElement('button');pr.id='bPrint';pr.textContent=DESK?'⎙':'Cetak';pr.title='Cetak atau simpan PDF';pr.onclick=()=>window.print();dock.appendChild(pr);
   const an=document.createElement('button');an.id='bAnim';dock.appendChild(an);
-  function setAnim(on){document.body.classList.toggle('noanim',!on);an.textContent='Animasi: '+(on?'nyala':'mati')+' (A)'}
+  function setAnim(on){document.body.classList.toggle('noanim',!on);an.classList.toggle('off',!on);an.title='Animasi '+(on?'nyala':'mati')+' (A)';an.textContent=DESK?'✦':'Animasi: '+(on?'nyala':'mati')+' (A)'}
   let animOn=true;an.onclick=()=>{animOn=!animOn;setAnim(animOn)};setAnim(true);
   addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='a'||e.key==='A'){animOn=!animOn;setAnim(animOn)}});
   window.__chrome=function(){
