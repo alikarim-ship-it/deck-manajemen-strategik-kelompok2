@@ -698,6 +698,19 @@ body.lt .slide[data-light][data-hs=box] .kicker{background:linear-gradient(180de
 /* dock, nav */
 body.lt #dock{background:linear-gradient(180deg,#fffefb,#f6efdf);border-color:rgba(168,129,47,.5)}
 body.lt #nav button.on::after{background:linear-gradient(90deg,#a8812f,#d9b866)}
+/* ===== logo berputar hidup ===== */
+@keyframes uidspin{0%,58%{transform:perspective(420px) rotateY(0)}80%{transform:perspective(420px) rotateY(360deg)}100%{transform:perspective(420px) rotateY(360deg)}}
+@keyframes uidglow{0%,100%{filter:drop-shadow(0 0 0 rgba(233,200,114,0))}50%{filter:drop-shadow(0 0 9px rgba(233,200,114,.75))}}
+@keyframes uidring{0%{box-shadow:0 0 0 2px rgba(233,200,114,.85),0 0 0 6px rgba(233,200,114,.22)}100%{box-shadow:0 0 0 2px rgba(233,200,114,.0),0 0 0 22px rgba(233,200,114,0)}}
+#slogo,#top .uidlogo,.cover0 .uidhead img{animation:uidspin 7s cubic-bezier(.45,.05,.2,1) infinite,uidglow 3.5s ease-in-out infinite;will-change:transform}
+#top .uidlogo{animation-delay:-3.5s,0s}
+.cover0 .uidhead img{animation-duration:6s,3s;position:relative}
+.cover0 .uidhead{position:relative}
+.cover0 .uidhead::before{content:"";position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;animation:uidring 2.6s ease-out infinite;pointer-events:none}
+body.lt #slogo,body.lt #top .uidlogo,body.lt .cover0 .uidhead img{animation-name:uidspin,uidglowL}
+@keyframes uidglowL{0%,100%{filter:drop-shadow(0 0 0 rgba(168,129,47,0))}50%{filter:drop-shadow(0 0 8px rgba(168,129,47,.7))}}
+@media (max-width:820px){.cover0 .uidhead::before{width:54px;height:54px}}
+@media print{#slogo,#top .uidlogo{animation:none!important}}
 /* ===== dock ramping (laptop) ===== */
 @media (min-width:821px){
   #dock{gap:2px;right:18px;bottom:8px;padding:3px;background:rgba(12,11,8,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(233,200,114,.26);border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
