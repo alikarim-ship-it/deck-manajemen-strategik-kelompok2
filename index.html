@@ -588,6 +588,9 @@ select,input[type=number]{font-size:15.5px}
 }
 /* ===== mode layar penuh (imersif) ===== */
 #mini{display:none}
+#swh{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:14;background:rgba(10,9,7,.88);border:1px solid rgba(233,200,114,.45);color:#f6e3a8;font:600 15px var(--sans);padding:14px 20px;border-radius:16px;pointer-events:none;opacity:0;transition:opacity .5s;text-align:center;line-height:1.5}
+#swh.on{opacity:1}
+#swh b{display:block;font-size:22px;letter-spacing:.3em;margin-bottom:4px}
 body.imm #top,body.imm #dock{display:none!important}
 body.imm #viewport{top:0;bottom:0;left:0;right:0}
 body.imm #stage{border-radius:0;border:0}
@@ -1114,6 +1117,7 @@ body.rot .slide{padding:42px 60px 70px!important;overflow:hidden!important}
 <header id="top"><span class="brand">KELOMPOK II</span><nav id="nav"></nav><span id="ctr">01 / 31</span><div id="oldtop"><button class="tbtn" id="bX" title="Daftar slide">✕</button><div class="ttl"><b>Strategi Pengembangan Usaha Susu dan Kompos di Wilayah C</b><small>Folder · Tugas Kelompok · Manajemen Strategik · Kelompok II</small></div><div class="r"><button class="tbtn" id="tOv">Daftar slide</button><button class="tbtn" id="tFs">Layar penuh</button></div></div></header>
 <button class="arr" id="aPrev">‹</button><button class="arr" id="aNext">›</button>
 <div id="dock"></div>
+<div id="swh"><b>‹ ›</b>Geser kiri atau kanan<br>untuk pindah slide</div>
 <div id="mini"><button id="mAg" title="Daftar slide">≡</button><button id="mPrev" title="Sebelumnya">‹</button><span id="mCtr"></span><button id="mNext" title="Lanjut">›</button><button id="mRot" title="Putar seperti layar laptop">⟳</button><button id="mX" title="Keluar layar penuh">✕</button></div>
 <div id="ov"><h3>Daftar slide</h3><div id="ovg"></div></div>
 
@@ -1438,8 +1442,8 @@ fit();enter();
 /* ===== HP: geser jari untuk pindah slide ===== */
 (function(){let x0=0,y0=0,t0=0;const st=$('#stage');
   st.addEventListener('touchstart',e=>{const p=e.changedTouches[0];x0=p.clientX;y0=p.clientY;t0=Date.now()},{passive:true});
-  st.addEventListener('touchend',e=>{const rot=document.body.classList.contains('rot');if(!isMob()&&!rot)return;const p=e.changedTouches[0];let dx=p.clientX-x0,dy=p.clientY-y0;if(rot){const k=dx;dx=dy;dy=-k}
-    if(Date.now()-t0<700&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&!e.target.closest('table,input,.tabs')){go(cur+(dx<0?1:-1));slides[cur].scrollTop=0}},{passive:true});
+  st.addEventListener('touchend',e=>{const rot=document.body.classList.contains('rot');const p=e.changedTouches[0];let dx=p.clientX-x0,dy=p.clientY-y0;if(rot){const k=dx;dx=dy;dy=-k}
+    if(Date.now()-t0<700&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6&&!e.target.closest('table,input,select,.tabs,#nav,#ov')){go(cur+(dx<0?1:-1));slides[cur].scrollTop=0}},{passive:true});
   const _c=window.__chrome;window.__chrome=function(){_c();const b=$('#nav button.on');if(b&&isMob())$('#nav').scrollTo({left:b.offsetLeft-60,behavior:'smooth'});slides[cur].scrollTop=0};
 })();
 
@@ -1461,6 +1465,15 @@ fit();enter();
   $('#mPrev').onclick=()=>go(cur-1);$('#mNext').onclick=()=>go(cur+1);$('#mX').onclick=toggle;
   addEventListener('keydown',e=>{if(e.key==='Escape'&&B.classList.contains('imm'))toggle()});
   const _c=window.__chrome;window.__chrome=function(){_c();$('#mCtr').textContent=String(cur+1).padStart(2,'0')+' / '+slides.length};
+})();
+
+/* ===== petunjuk geser, sekali per sesi ===== */
+(function(){
+  if(!matchMedia('(pointer:coarse)').matches)return;
+  let seen=false;try{seen=sessionStorage.getItem('swh')}catch(e){}
+  if(seen)return;
+  const h=$('#swh');setTimeout(()=>{h.classList.add('on');setTimeout(()=>{h.classList.remove('on');try{sessionStorage.setItem('swh','1')}catch(e){}},2800)},900);
+  addEventListener('touchstart',()=>h.classList.remove('on'),{once:true,passive:true});
 })();
 const PALJ={"blue":["#1e3f8f","#c9a24a","#14305f"],"emerald":["#0e6b4a","#c9a24a","#0a3d2c"],"amber":["#a87a1e","#e0b85a","#5a3f0c"],"violet":["#5a2f8f","#e0a98e","#2e1a52"],"teal":["#0d6f78","#c9a24a","#08434a"],"rose":["#7d1f3f","#e0a28e","#4a0f26"],"crimson":["#8a2424","#c9a24a","#4a1010"],"ice":["#4a6f9f","#cfd9e8","#1f3350"],"sunset":["#a8521f","#e8a56a","#5a2a0e"],"lime":["#5c6e22","#d4bf6a","#2e380f"],"gold":["#b8892b","#f3d98c","#6b4d10"],"lgreen":["#1d6b4c","#c9a24a","#e7efe0"],"lblue":["#234a8a","#c9a24a","#e3e9f3"],"lviolet":["#5a3a8f","#c9a24a","#ece5f4"],"lamber":["#a9691a","#c9a24a","#f6e8cc"],"lpaper":["#34456b","#c9a24a","#ece8dd"]};var ACC="#e9c872";
 const _enter=enter;
