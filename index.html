@@ -1637,6 +1637,7 @@ fit();enter();
 /* ===== tema terang / gelap ===== */
 (function(){
   const B=document.body;
+  const DMAP={lgreen:'emerald',lblue:'blue',lviolet:'violet',lamber:'amber',lpaper:'gold'};
   const MAP={blue:'lblue',emerald:'lgreen',amber:'lamber',violet:'lviolet',teal:'lblue',rose:'lviolet',crimson:'lamber',ice:'lblue',sunset:'lamber',lime:'lgreen',gold:'lamber'};
   slides.forEach(s=>{s.dataset.dpal=s.dataset.pal||'';s.dataset.dcs=s.dataset.cs||'';s.dataset.dl=s.dataset.light||''});
   const btn=document.createElement('button');btn.id='bTheme';
@@ -1646,7 +1647,7 @@ fit();enter();
     const lt=th==='light';B.classList.toggle('lt',lt);
     slides.forEach(s=>{
       if(lt){s.dataset.light='1';s.dataset.cs='paper';s.dataset.pal=MAP[s.dataset.dpal]||s.dataset.dpal}
-      else{if(s.dataset.dl)s.dataset.light=s.dataset.dl;else delete s.dataset.light;if(s.dataset.dcs)s.dataset.cs=s.dataset.dcs;else delete s.dataset.cs;s.dataset.pal=s.dataset.dpal}
+      else{delete s.dataset.light;const c=s.dataset.dcs==='paper'?'glass':s.dataset.dcs;if(c)s.dataset.cs=c;else delete s.dataset.cs;s.dataset.pal=DMAP[s.dataset.dpal]||s.dataset.dpal}
     });
     btn.textContent=DESK?(lt?'☀':'☾'):(lt?'Mode: terang':'Mode: gelap');
     btn.title=(lt?'Mode terang':'Mode gelap')+' · tekan T untuk ganti';
