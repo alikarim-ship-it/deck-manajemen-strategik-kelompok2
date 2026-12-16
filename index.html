@@ -2,7 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kelompok II">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Susu%20dan%20Kompos%20di%20Wilayah%20C%20%C2%B7%20Kelompok%20II%22%2C%20%22short_name%22%3A%20%22Kelompok%20II%22%2C%20%22start_url%22%3A%20%22https%3A//alikarim-ship-it.github.io/deck-manajemen-strategik-kelompok2/%22%2C%20%22scope%22%3A%20%22https%3A//alikarim-ship-it.github.io/deck-manajemen-strategik-kelompok2/%22%2C%20%22display%22%3A%20%22fullscreen%22%2C%20%22orientation%22%3A%20%22any%22%2C%20%22background_color%22%3A%20%22%23050506%22%2C%20%22theme_color%22%3A%20%22%23050506%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520fill%253D%2522%2523050506%2522/%253E%253Crect%2520x%253D%252240%2522%2520y%253D%252240%2522%2520width%253D%2522432%2522%2520height%253D%2522432%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523e9c872%2522%2520stroke-width%253D%252210%2522/%253E%253Ctext%2520x%253D%2522256%2522%2520y%253D%2522330%2522%2520text-anchor%253D%2522middle%2522%2520font-size%253D%2522230%2522%2520font-family%253D%2522Georgia%252Cserif%2522%2520font-weight%253D%2522700%2522%2520fill%253D%2522%2523e9c872%2522%253EII%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
 <title>Strategi Pengembangan Usaha Susu dan Kompos di Wilayah C · Kelompok II</title>
 <meta name="claude:search" content="Deck presentasi interaktif bertema gelap tentang strategi usaha susu dan kompos di Wilayah C, tugas kelompok mata kuliah Manajemen Strategik. Pembaca berpindah slide dengan panah atau keyboard, mengklik kartu dan tab, serta menggeser kalkulator (margin rute, muatan, kas) dan matriks BCG. Tampilan ala viewer presentasi dengan latar beranimasi: aurora, gelombang, gelembung susu dan daun.">
 <style>
@@ -579,6 +585,22 @@ select,input[type=number]{font-size:15.5px}
   #ovg{grid-template-columns:1fr 1fr}
   #ov{padding:16px}
 }
+/* ===== mode layar penuh (imersif) ===== */
+#mini{display:none}
+body.imm #top,body.imm #dock{display:none!important}
+body.imm #viewport{top:0;bottom:0;left:0;right:0}
+body.imm #stage{border-radius:0;border:0}
+body.imm #mini{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:12;gap:6px;align-items:center;background:rgba(10,9,7,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(233,200,114,.35);border-radius:99px;padding:4px 6px;opacity:.85}
+#mini button{font:600 16px var(--sans);color:#f6e3a8;background:transparent;border:0;width:36px;height:34px;border-radius:99px;cursor:pointer}
+#mini button:active{background:rgba(233,200,114,.2)}
+#mini span{font:700 12px var(--sans);letter-spacing:.06em;color:#f6e3a8;min-width:52px;text-align:center}
+@media (min-width:821px){body.imm #mini{left:auto;right:12px;transform:none;bottom:8px;padding:2px 4px;opacity:.7}body.imm #mini button{width:30px;height:28px;font-size:14px}}
+@media (max-width:820px){
+  #bFs{display:inline-block!important}
+  body.imm #stage{height:100vh!important;height:100dvh!important;width:100vw!important}
+  body.imm .slide{padding-top:calc(20px + env(safe-area-inset-top))!important;padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}
+  #stage{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+}
 </style>
 </head>
 <body>
@@ -1084,6 +1106,7 @@ select,input[type=number]{font-size:15.5px}
 <header id="top"><span class="brand">KELOMPOK II</span><nav id="nav"></nav><span id="ctr">01 / 31</span><div id="oldtop"><button class="tbtn" id="bX" title="Daftar slide">✕</button><div class="ttl"><b>Strategi Pengembangan Usaha Susu dan Kompos di Wilayah C</b><small>Folder · Tugas Kelompok · Manajemen Strategik · Kelompok II</small></div><div class="r"><button class="tbtn" id="tOv">Daftar slide</button><button class="tbtn" id="tFs">Layar penuh</button></div></div></header>
 <button class="arr" id="aPrev">‹</button><button class="arr" id="aNext">›</button>
 <div id="dock"></div>
+<div id="mini"><button id="mPrev" title="Sebelumnya">‹</button><span id="mCtr"></span><button id="mNext" title="Lanjut">›</button><button id="mX" title="Keluar layar penuh">✕</button></div>
 <div id="ov"><h3>Daftar slide</h3><div id="ovg"></div></div>
 
 <script>
@@ -1093,7 +1116,8 @@ const dec=(n,d=2)=>n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFrac
 const slides=$$('.slide'); let cur=0;
 
 /* scaling */
-function fit(){if(innerWidth<=820){$('#stage').style.transform='';return}const w=innerWidth-40,h=innerHeight-46-50;const s=Math.min(w/1280,h/720);$('#stage').style.transform='scale('+s+')';
+function fit(){if(innerWidth<=820){$('#stage').style.transform='';return}
+  if(document.body.classList.contains('imm')){const s=Math.min(innerWidth/1280,innerHeight/720);$('#stage').style.transform='scale('+s+')';return}const w=innerWidth-40,h=innerHeight-46-50;const s=Math.min(w/1280,h/720);$('#stage').style.transform='scale('+s+')';
   const sw=1280*s,l=(innerWidth-sw)/2;$('#aPrev').style.left=(l-62)+'px';$('#aNext').style.left=(l+sw+16)+'px'}
 addEventListener('resize',fit);fit();
 
@@ -1401,6 +1425,24 @@ fit();enter();
   st.addEventListener('touchend',e=>{if(innerWidth>820)return;const p=e.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;
     if(Date.now()-t0<700&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&!e.target.closest('table,input,.tabs')){go(cur+(dx<0?1:-1));slides[cur].scrollTop=0}},{passive:true});
   const _c=window.__chrome;window.__chrome=function(){_c();const b=$('#nav button.on');if(b&&innerWidth<=820)$('#nav').scrollTo({left:b.offsetLeft-60,behavior:'smooth'});slides[cur].scrollTop=0};
+})();
+
+/* ===== layar penuh: Android pakai Fullscreen API, iPhone pakai mode imersif ===== */
+(function(){
+  const B=document.body,fs=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  function setImm(on){B.classList.toggle('imm',on);fit();window.__chrome&&window.__chrome()}
+  function toggle(){
+    if(B.classList.contains('imm')){setImm(false);try{if(fs())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}return}
+    setImm(true);
+    try{const r=document.documentElement,f=r.requestFullscreen||r.webkitRequestFullscreen;if(f){const p=f.call(r);p&&p.catch&&p.catch(()=>{})}}catch(e){}
+    try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
+  }
+  const coarse=matchMedia('(pointer:coarse)').matches||innerWidth<=820;
+  $('#bFs').onclick=()=>{if(coarse)toggle();else{try{(fs()?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}}};
+  ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!fs()&&B.classList.contains('imm')&&coarse)setImm(false)}));
+  $('#mPrev').onclick=()=>go(cur-1);$('#mNext').onclick=()=>go(cur+1);$('#mX').onclick=toggle;
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&B.classList.contains('imm'))toggle()});
+  const _c=window.__chrome;window.__chrome=function(){_c();$('#mCtr').textContent=String(cur+1).padStart(2,'0')+' / '+slides.length};
 })();
 const PALJ={"blue":["#1e3f8f","#c9a24a","#14305f"],"emerald":["#0e6b4a","#c9a24a","#0a3d2c"],"amber":["#a87a1e","#e0b85a","#5a3f0c"],"violet":["#5a2f8f","#e0a98e","#2e1a52"],"teal":["#0d6f78","#c9a24a","#08434a"],"rose":["#7d1f3f","#e0a28e","#4a0f26"],"crimson":["#8a2424","#c9a24a","#4a1010"],"ice":["#4a6f9f","#cfd9e8","#1f3350"],"sunset":["#a8521f","#e8a56a","#5a2a0e"],"lime":["#5c6e22","#d4bf6a","#2e380f"],"gold":["#b8892b","#f3d98c","#6b4d10"],"lgreen":["#1d6b4c","#c9a24a","#e7efe0"],"lblue":["#234a8a","#c9a24a","#e3e9f3"],"lviolet":["#5a3a8f","#c9a24a","#ece5f4"],"lamber":["#a9691a","#c9a24a","#f6e8cc"],"lpaper":["#34456b","#c9a24a","#ece8dd"]};var ACC="#e9c872";
 const _enter=enter;
