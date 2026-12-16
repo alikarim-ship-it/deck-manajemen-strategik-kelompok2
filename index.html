@@ -595,6 +595,24 @@ body.imm:not(.rot) #stage{touch-action:manipulation}
 #swh{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:14;background:rgba(10,9,7,.88);border:1px solid rgba(233,200,114,.45);color:#f6e3a8;font:600 15px var(--sans);padding:14px 20px;border-radius:16px;pointer-events:none;opacity:0;transition:opacity .5s;text-align:center;line-height:1.5}
 #swh.on{opacity:1}
 #swh b{display:block;font-size:22px;letter-spacing:.3em;margin-bottom:4px}
+/* ===== MODE PRESENTASI (layar penuh) ===== */
+#pbar,#laser,#blank{display:none}
+body.imm #pbar{display:block;position:fixed;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);z-index:13;pointer-events:none}
+#pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8923a,#f6e3a8);transition:width .5s}
+body.imm #aPrev,body.imm #aNext,body.imm #frame{display:none!important}
+body.imm{background:#000}
+@media (pointer:fine){
+  body.imm #mini{transition:opacity .5s}
+  body.imm.idle #mini{opacity:0;pointer-events:none}
+  body.imm.idle,body.imm.idle *{cursor:none!important}
+  body.imm #mini #mRot{display:none}
+}
+body.laser #laser{display:block;position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle,#ff3b30 0 35%,rgba(255,59,48,.45) 60%,transparent 72%);box-shadow:0 0 18px 6px rgba(255,59,48,.55);pointer-events:none;z-index:99;transform:translate(var(--lx,-99px),var(--ly,-99px))}
+body.laser,body.laser *{cursor:none!important}
+body.blank #blank{display:block;position:fixed;inset:0;background:#000;z-index:98}
+#pres-hint{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:100;padding:10px 20px;border-radius:99px;background:rgba(10,9,7,.88);border:1px solid rgba(233,200,114,.4);color:#f6e3a8;font:600 13px var(--sans);letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+#pres-hint.on{opacity:1}
+@media print{#pbar,#laser,#blank,#pres-hint{display:none!important}}
 body.imm #top,body.imm #dock{display:none!important}
 body.imm #viewport{top:0;bottom:0;left:0;right:0}
 body.imm #stage{border-radius:0;border:0}
@@ -1125,7 +1143,7 @@ body.rot .slide{padding:42px 60px 70px!important;overflow:hidden!important}
 <button class="arr" id="aPrev">‹</button><button class="arr" id="aNext">›</button>
 <div id="dock"></div>
 <div id="swh"><b>‹ ›</b>Geser kiri atau kanan<br>untuk pindah slide</div>
-<div id="mini"><button id="mAg" title="Daftar slide">≡</button><button id="mPrev" title="Sebelumnya">‹</button><span id="mCtr"></span><button id="mNext" title="Lanjut">›</button><button id="mRot" title="Putar seperti layar laptop">⟳</button><button id="mX" title="Keluar layar penuh">✕</button></div>
+<div id="pbar"><i></i></div><div id="laser"></div><div id="blank"></div><div id="mini"><button id="mAg" title="Daftar slide">≡</button><button id="mPrev" title="Sebelumnya">‹</button><span id="mCtr"></span><button id="mNext" title="Lanjut">›</button><button id="mRot" title="Putar seperti layar laptop">⟳</button><button id="mX" title="Keluar layar penuh">✕</button></div>
 <div id="ov"><h3>Daftar slide</h3><div id="ovg"></div></div>
 
 <script>
@@ -1171,8 +1189,10 @@ addEventListener('keydown',e=>{
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
   else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
   else if(e.key==='g'||e.key==='G')$('#ov').classList.toggle('on');
-  else if(e.key==='f'||e.key==='F')$('#bFs').click();
-  else if(e.key==='Escape')$('#ov').classList.remove('on');
+  else if(e.key==='f'||e.key==='F'||e.key==='s'||e.key==='S'||e.key==='F5'){e.preventDefault();$('#bFs').click()}
+  else if(e.key==='l'||e.key==='L')document.body.classList.toggle('laser');
+  else if(e.key==='b'||e.key==='B'||e.key==='.')document.body.classList.toggle('blank');
+  else if(e.key==='Escape'){$('#ov').classList.remove('on');document.body.classList.remove('blank')}
 });
 $$('[data-go]').forEach(el=>el.addEventListener('click',()=>go(+el.dataset.go-1)));
 
@@ -1436,7 +1456,7 @@ fit();enter();
   SEC.forEach(([n,s],k)=>{const b=document.createElement('button');b.innerHTML=(k?'<i>0'+k+'</i>':'')+n;b.onclick=()=>go(s);nav.appendChild(b)});
   const dock=$('#dock');
   const lab={bOv:'≡ Agenda',bAuto:'▶',bPrev:'←',bNext:'→',bFs:'⤢'};
-  ['bOv','bAuto','bPrev','bNext','bFs'].forEach(id=>{const b=$('#'+id);b.textContent=lab[id];b.classList.remove('fbtn');if(id!=='bOv')b.classList.add('sq');dock.appendChild(b)});
+  ['bOv','bAuto','bPrev','bNext','bFs'].forEach(id=>{const b=$('#'+id);b.textContent=lab[id];if(id==='bFs'&&matchMedia('(pointer:fine)').matches){b.textContent='⛶ Presentasi';b.title='Mode presentasi layar penuh (F)';b.classList.remove('sq')}b.classList.remove('fbtn');if(id!=='bOv')b.classList.add('sq');dock.appendChild(b)});
   $('#bAuto').title='Putar otomatis (P)';
   const pr=document.createElement('button');pr.id='bPrint';pr.textContent='Cetak';pr.title='Cetak atau simpan PDF';pr.onclick=()=>window.print();dock.appendChild(pr);
   const an=document.createElement('button');an.id='bAnim';dock.appendChild(an);
@@ -1475,11 +1495,26 @@ fit();enter();
   const coarse=matchMedia('(pointer:coarse)').matches||innerWidth<=820;
   $('#mAg').onclick=()=>$('#ov').classList.toggle('on');
   $('#mRot').onclick=()=>{B.classList.toggle('rot');fit()};
-  $('#bFs').onclick=()=>{if(coarse)toggle();else{try{(fs()?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}}};
-  ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!fs()&&B.classList.contains('imm')&&coarse)setImm(false)}));
+  $('#bFs').onclick=toggle;window.__present=toggle;
+  ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!fs()&&B.classList.contains('imm')&&B.dataset.man)setImm(false)}));
   $('#mPrev').onclick=()=>go(cur-1);$('#mNext').onclick=()=>go(cur+1);$('#mX').onclick=toggle;
   addEventListener('keydown',e=>{if(e.key==='Escape'&&B.classList.contains('imm'))toggle()});
   const _c=window.__chrome;window.__chrome=function(){_c();$('#mCtr').textContent=String(cur+1).padStart(2,'0')+' / '+slides.length};
+})();
+
+
+/* ===== mode presentasi: kursor/tombol sembunyi saat diam, laser, layar hitam ===== */
+(function(){
+  const B=document.body;let it=0;
+  const hint=document.createElement('div');hint.id='pres-hint';hint.textContent='Mode presentasi · ← → pindah slide · L laser · B layar hitam · Esc keluar';B.appendChild(hint);
+  function wake(){B.classList.remove('idle');clearTimeout(it);if(B.classList.contains('imm'))it=setTimeout(()=>B.classList.add('idle'),2500)}
+  addEventListener('mousemove',e=>{B.style.setProperty('--lx',e.clientX+'px');B.style.setProperty('--ly',e.clientY+'px');wake()},{passive:true});
+  addEventListener('mousedown',wake);
+  const pb=$('#pbar i');
+  const _c2=window.__chrome;window.__chrome=function(){_c2();pb.style.width=((cur+1)/slides.length*100)+'%'};
+  let was=false;new MutationObserver(()=>{const on=B.classList.contains('imm');if(on===was)return;was=on;wake();if(!on){B.classList.remove('laser','blank')}
+    if(on&&matchMedia('(pointer:fine)').matches){hint.classList.add('on');setTimeout(()=>hint.classList.remove('on'),3500)}
+    window.__chrome&&window.__chrome()}).observe(B,{attributes:true,attributeFilter:['class']});
 })();
 
 /* ===== petunjuk geser, sekali per sesi ===== */
