@@ -616,6 +616,9 @@ body.imm #mini{display:flex;position:fixed;left:50%;transform:translateX(-50%);b
 body.rot #stage{position:fixed!important;left:0!important;top:0!important;margin:0!important;width:1280px!important;height:720px!important;transform-origin:0 0!important;transform:var(--rt)!important;border-radius:0!important}
 body.rot #viewport{overflow:hidden}
 body.rot .slide{padding:42px 60px 70px!important;overflow:hidden!important}
+/* tabel BCG ringkas */
+.bcgtab th,.bcgtab td{padding:5px 8px!important;font-size:12.5px!important;line-height:1.25}
+.bcgtab td:nth-child(4){white-space:nowrap}
 </style>
 </head>
 <body>
@@ -952,7 +955,7 @@ body.rot .slide{padding:42px 60px 70px!important;overflow:hidden!important}
         <div class="ctrl" style="margin-bottom:4px"><label>Pangsa relatif <span id="bSv">1,30×</span></label><input type="range" id="bS" min="20" max="200" step="1" value="130"></div>
       </div>
       <div class="out" id="bOut" style="margin-top:10px;padding:12px 16px"></div>
-      <table style="margin-top:10px;font-size:12px"><thead><tr><th>Kategori</th><th>Pasar (ton)</th><th>Tim : pesaing</th><th>Tumbuh</th><th>Pangsa</th></tr></thead><tbody id="bTab"></tbody></table>
+      <table class="bcgtab" style="margin-top:8px;font-size:12px"><thead><tr><th>Produk</th><th>Tumbuh</th><th>Pangsa</th><th>Kategori</th><th>Keputusan</th></tr></thead><tbody id="bTab"></tbody></table>
     </div>
   </div>
   <p class="hint" style="margin:6px 0">Ukuran lingkaran = volume penjualan tim. Semua angka simulasi. Coba: kompos tumbuh 4% → cash cow; pangsa susu 0,95× → putuskan dari margin dan perputaran kas.</p>
@@ -1261,7 +1264,10 @@ function drawBCG(){
     $$('.bub',sv).forEach(g=>g.onclick=()=>{$('#bSel').value=g.dataset.i;syncB()});
   }
   $$('.bub',sv).forEach((g,i)=>{const p=P[i];g.style.transform=`translate(${bx(p.s)}px,${by(p.g)}px)`;g.classList.toggle('sel',i==$('#bSel').value)});
-  $('#bTab').innerHTML=P.map(p=>`<tr><td>${p.full}</td><td>${p.m}</td><td>${p.t}</td><td>${p.g}%</td><td>${dec(p.s)}×</td></tr>`).join('');
+  const CC={'STAR':'#6fe0a8','QUESTION MARK':'#7db0ff','CASH COW':'#e8b86a','DOG':'#ff8f8f'};
+  $('#bTab').innerHTML=P.map((p,i)=>{const c=cat(p),c0=cat(P0[i]),ch=c[0]!==c0[0],sel=i==$('#bSel').value;
+    return `<tr class="bcgrow${sel?' sel':''}" data-i="${i}" style="cursor:pointer${sel?';background:rgba(255,255,255,.07)':''}"><td><b>${p.full}</b></td><td>${p.g}%${p.g!==P0[i].g?' <i style="color:var(--accent)">●</i>':''}</td><td>${dec(p.s)}×${p.s!==P0[i].s?' <i style="color:var(--accent)">●</i>':''}</td><td><span class="bcgbadge" style="display:inline-block;padding:3px 10px;border-radius:99px;border:1px solid ${CC[c[0]]};color:${CC[c[0]]};font-weight:700;font-size:.82em;white-space:nowrap;transition:all .4s">${c[0]}</span>${ch?` <span style="font-size:.72em;opacity:.7;white-space:nowrap">← ${c0[0]}</span>`:''}</td><td>${c[1]}</td></tr>`}).join('');
+  $$('#bTab .bcgrow').forEach(r=>r.onclick=()=>{$('#bSel').value=r.dataset.i;syncB()});
   const p=P[+$('#bSel').value],c=cat(p);
   $('#bOut').innerHTML=`<div class="v" style="font-size:22px">${p.full}: ${c[0]}</div><div class="n">Keputusan: <b>${c[1]}</b> (pangsa ${dec(p.s)}×, tumbuh ${p.g}%)</div>`;
 }
