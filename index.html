@@ -437,6 +437,51 @@ select,input[type=number]{border-radius:0;background:#0b0a08;border-color:color-
 #dock button.sq{padding:0;width:52px}
 .noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
 .noanim #fx,.noanim #wv,.noanim #bg .bl,.noanim #glow,.noanim #sweep{display:none!important}
+/* ===================== LEBIH BESAR ===================== */
+#viewport{top:60px;bottom:78px}
+#top{height:60px;padding:0 20px}
+#top .brand{font-size:17px}
+#nav button{font-size:17px}
+#ctr{padding:9px 22px;font-size:16px}
+#dock{bottom:12px;right:20px}
+#dock button{height:50px}
+#stage{border-radius:22px}
+.slide{padding:38px 56px 40px}
+.kicker{font-size:13px}
+h2{font-size:40px;margin:8px 0 18px}
+.slide[data-hs=huge] h2{font-size:34px}
+.sub{font-size:19px}
+.inti{font-size:18px;padding:13px 20px}
+.inti b{font-size:12px}
+.card{padding:18px 20px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p,.card li{font-size:16.5px;line-height:1.5}
+.lbl{font-size:12px}
+.big{font-size:52px}
+.out .v{font-size:38px}
+.out .n{font-size:15.5px}
+.out{padding:18px 20px}
+table{font-size:16px}
+th{font-size:12.5px;padding:10px 14px}
+td{padding:10px 14px}
+.tabs button{font-size:15.5px;padding:9px 18px}
+.ctrl label{font-size:15px}
+.ctrl label span{font-size:17px}
+.hint{font-size:14px}
+.pill{font-size:11.5px}
+.chip{font-size:13.5px}
+select,input[type=number]{font-size:15.5px}
+.cover0 h1{font-size:84px}
+.cover0 .lead{font-size:28px}
+.cover0 .pills span{font-size:12px}
+.cover0 .stats div{width:132px}
+.cover0 .stats b{font-size:42px}
+.cover0 .names{font-size:15px}
+.cover0 .chips{font-size:18px}
+.section .no{font-size:190px}
+.section h1{font-size:58px}
+.section p{font-size:24px}
+.slide::after{font-size:270px}
 @media (max-width:1000px){#nav button{padding:8px 8px;font-size:13px}#dock button{height:44px;padding:0 14px;font-size:13px}#dock button.sq{width:44px}}
 @media print{#top,#dock{display:none!important}#stage{border-radius:0;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
@@ -953,7 +998,7 @@ const dec=(n,d=2)=>n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFrac
 const slides=$$('.slide'); let cur=0;
 
 /* scaling */
-function fit(){const w=innerWidth-96,h=innerHeight-76-92;const s=Math.min(w/1280,h/720);$('#stage').style.transform='scale('+s+')';
+function fit(){const w=innerWidth-40,h=innerHeight-60-78;const s=Math.min(w/1280,h/720);$('#stage').style.transform='scale('+s+')';
   const sw=1280*s,l=(innerWidth-sw)/2;$('#aPrev').style.left=(l-62)+'px';$('#aNext').style.left=(l+sw+16)+'px'}
 addEventListener('resize',fit);fit();
 
